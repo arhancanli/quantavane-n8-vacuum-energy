@@ -32,12 +32,13 @@ The paper also has a formula for Str M⁸ on the second family with a lower boun
 | `first.cpp` | interval arithmetic in double precision, own code | yes, part 3, second case |
 | `second.cpp` | the same statement with another formula, other error bounds, and the ball arithmetic library Arb | yes, part 3, second case |
 | `run_job.py`, `combine.py` | run all parts; one last line is the logical AND of all parts of both programs | |
+| `check_points.py` | bounds of both programs against 50-digit values of the plain sum | no |
 | `identities_forms.py`, `identities_matrices.py` | the tensor identities of the two-body theorem at random tensors, exactly | no |
 | `vacuum_so62.py` | the theorem at a known vacuum, in integers | no |
 | `torus_formulas.py` | the formulas in the proof of part 2 for random data | no |
 | `examples.py` | the numbers in the last section and the constants in the proof by hand | no |
 
-How to run them is described in `programs/README.txt`. The workflow *Checks* runs the short programs, the workflow *Interval computations* runs both long programs in 18 jobs.
+How to run them is described in `programs/README.txt`. The workflow *Checks* runs the short programs, the workflow *Interval computations* runs both long programs in 16 jobs.
 
 ## Status
 Not peer reviewed. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.

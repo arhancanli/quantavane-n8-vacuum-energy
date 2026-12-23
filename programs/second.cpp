@@ -2,7 +2,10 @@
 //   h = sum over n in {-1,0,1}^4 of c(n) exp(-m_n),  c(n) = product over n_i != 0 of (-1/2),  m_n = sum_ij n_i n_j a_i a_j rho_ij,
 //   rho_ii = 1, rho_12 = rho_34 = -cos A, rho_13 = rho_24 = -cos B, rho_14 = rho_23 = cos(A+B).
 //   Set: a1 >= a2 >= a3 >= a4 >= 0, a3 <= 4, a2 <= a3+a4+4.5, a1 <= a2+a3+a4+8, A, B >= 0, A+B <= pi.
-// Method. On a box with centre c and half widths r let S be the set of indices with c_i < THR. We bound f = h / prod_{i in S} a_i^2 from below.
+// Method. On a box with centre c and half widths r let S be the set of the last n indices, n = 0, ..., 4 (three charges: 0, ..., 3). We bound
+// f = h / prod_{i in S} a_i^2 from below. Every n is allowed on every box; the choice only decides how good the bound is. First the n of the box above is tried
+// (at the start: the number of c_i < THR), then the others; one positive bound is enough. If there is none, the box is cut in the direction that is worst for
+// the n with the largest ratio (lower bound)/(value at the centre).
 //  (1) Value, gradient and second derivatives of f at the point c: from the plain sum above, in Arb, with enough digits for the cancellation.
 //  (2) Taylor terms of order >= 3: coefficient majorants. Along x(t) = c + t d, |d_i| <= r_i, every function is a power series in t; if |q_k| <= Q_k for
 //      all k then products and exponentials are bounded in the same way. For i in S the division by a_i^2 is done with
@@ -10,8 +13,10 @@
 //      so that only derivatives of Gaussians occur (recursion T_{k+e_i} = 2 eta_i T_k - 2 sum_j k_j rho_ij T_{k-e_j}).
 //  (3) Terms with a positive coefficient may be replaced by a tangent, exp(-m) >= exp(-m0)(1+m0-m); any term may be replaced by a constant lower bound.
 // Majorants are computed in IEEE double precision with sums and products of numbers >= 0 and are enlarged by 1e-9 at the end; signed quantities in double
-// precision (type V) carry a bound for their rounding error. All exponentials, sines and cosines in accepted boxes come from Arb. A first pass in plain double precision only chooses the options and the splitting direction.
-// Build: g++ -O2 -std=c++17 second.cpp -lflint -o second     Use: ./second MODE PART PARTS SECONDS     MODE: main, three, lemma, control, self, size
+// precision (type V) carry a bound for their rounding error. All exponentials, sines and cosines in accepted boxes come from Arb. A first pass in plain double precision only chooses n, the options and the splitting direction.
+// Build: g++ -O2 -std=c++17 second.cpp -lflint -o second     Use: ./second MODE PART PARTS SECONDS     MODE: main, three, lemma, control, self,
+// size (estimate; PART = start box, PART = -1: all), print (boxes with their bounds for check_points.py). PARTS = number of start boxes (11305 in mode main) makes
+// every start box a part of its own.
 // Every call prints one line that starts with LINE and has exit code 0 only if its status is CERTIFIED (control: only if it is FAILED, as it must).
 #include <flint/arb.h>
 #include <cstdio>
@@ -48,7 +53,7 @@ static void tables(){int k=0;for(int i=0;i<6;i++)for(int j=i;j<6;j++)IX[i][j]=IX
   for(int d=0;d<2;d++)for(int S=0;S<16;S++){vector<Grp>&V=GR[d][S];for(int x=0;x<81;x++){Raw w;int y=x,f=0,z=0;w.c=1;for(int i=0;i<4;i++){w.n[i]=y%3;y/=3;if(w.n[i]==2)w.n[i]=-1;if(w.n[i]){w.c*=-.5;if(!f)f=w.n[i];}}
       if(d&&w.n[0])continue;if(f<0)continue;if(f)w.c*=2;int m[4],g=0;for(int i=0;i<4;i++){m[i]=(S>>i&1)?0:w.n[i];if(m[i]){z++;if(!g)g=m[i];}}for(int i=0;i<4;i++)m[i]*=(g<0?-1:1);
       Grp*p=0;for(Grp&u:V)if(!memcmp(u.n,m,sizeof m))p=&u;if(!p){Grp u;memcpy(u.n,m,sizeof m);u.nz=z;u.C=z?ldexp(z&1?-2.:2.,-z):1;V.push_back(u);p=&V.back();}p->raw.push_back(w);}}}
-struct Box{double l[6],h[6];};
+struct Box{double l[6],h[6];int n=-1;}; // n: number of small charges used on the box above, -1 = none
 static double THR=0.6,FAC=1; static int DROP=0;
 template<class T> struct Jet{T v,g[6],h[21];};
 template<class T> struct Pt{T a[4],s[4],c[4],rho[4];}; // s, c: sine and cosine for the pairings 1 (A), 2 (B), 3 (A+B); rho by pairing i^j
@@ -91,9 +96,10 @@ template<class T> static Q cells(const Pt<T>&,const Pt<V>&p,const Q*ro,const Q*a
   return res;}
 struct Opt{int k;}; // 0 Taylor, 1 constant, 2 tangent
 struct Out{double lb,val,w[6];};
-template<class T> static Out eval(const Box&b,Opt*op,bool guide){
+static long evals=0;
+template<class T> static Out eval(const Box&b,int small,Opt*op,bool guide){ // small = n = size of S
   Out o;double c[6],r[6];for(int i=0;i<6;i++){c[i]=.5*(b.l[i]+b.h[i]);r[i]=max(b.h[i]-c[i],c[i]-b.l[i])*(1+1e-15);o.w[i]=0;}if(DROP){c[0]=0;r[0]=0;}
-  int S=0,ns=0,si[4];double lost=0,big=0;for(int i=DROP;i<4;i++)if(c[i]<THR){S|=1<<i;si[ns++]=i;double q=max(0.,-log2(c[i]));lost+=2*q;big=max(big,q);}
+  int S=0,ns=0,si[4];double lost=0,big=0;evals++;for(int i=max(DROP,4-small);i<4;i++){S|=1<<i;si[ns++]=i;double q=max(0.,-log2(c[i]));lost+=2*q;big=max(big,q);}
   if(!guide)PREC=ns?(slong)(90+lost+2*big):64;
   Pt<T> p;for(int i=0;i<4;i++)p.a[i]=T(c[i]);T Aa(c[4]),Bb(c[5]);sc(Aa,p.s[1],p.c[1]);sc(Bb,p.s[2],p.c[2]);sc(Aa+Bb,p.s[3],p.c[3]);
   if(FAC!=1)for(int k=1;k<4;k++){p.s[k]=p.s[k]*T(FAC);p.c[k]=p.c[k]*T(FAC);}p.rho[0]=T(1.);p.rho[1]=-p.c[1];p.rho[2]=-p.c[2];p.rho[3]=p.c[3];
@@ -109,7 +115,7 @@ template<class T> static Out eval(const Box&b,Opt*op,bool guide){
     double Eu=expu((u1+u2+ur)*(1+1e-12),tag),tail,cst;bool euc=G.nz<=3&&FAC==1;
     double sup=E0*Eu;if(euc)sup=min(sup,1.); // charges with at most three terms: m >= 0
     if(!ns){tail=E0*exptail(Eu,u1,u2,ur);cst=G.C<0?-sup:max(0.,1-(hi(m.v)+(u1+u2+ur)*(1+1e-9)));}
-    else{Q g=cells(p,pv,ro,aq,c,r,G,S,ns,si,tag);tail=g.r;cst=-g.tot();for(int x=0;x<ns;x++){int i=si[x];double z=0;for(int k=1;k<4;k++)if(G.n[i^k])z+=c[i^k]*ub(p.rho[k]);sh[i]+=2*r[i]*(z+c[i]); // sh: weights for the choice of the splitting direction only
+    else{Q g=cells(p,pv,ro,aq,c,r,G,S,ns,si,tag);tail=g.r;cst=-g.tot();for(int x=0;x<ns;x++){int i=si[x];double z=0;for(int k=1;k<4;k++)if(G.n[i^k]||(S>>(i^k)&1))z+=(c[i^k]+r[i^k])*ub(p.rho[k]);sh[i]+=2*r[i]*(z+c[i]+r[i]); // sh: weights for the choice of the splitting direction only
         for(int k=1;k<4;k++){int j=i^k;bool in=S>>j&1;if(!in&&!G.n[j])continue;double y=ub(p.s[k])*(2*c[i]*c[j]+(in?1:2*c[j]));if(k!=2)sh[4]+=y*r[4];if(k!=1)sh[5]+=y*r[5];if(!in)sh[j]+=2*r[j]*ro[k].c;}}
       if(!G.nz&&ns<=3&&FAC==1)cst=max(cst,0.); // plane vectors: Gaussian average of a product of terms (1-cos)/a^2 >= 0
       if(ns==1&&FAC==1&&G.C<0)cst=max(cst,-sup);} // exp(-m)(1-exp(-a^2)cosh(..))/a^2 <= exp(-m)
@@ -129,14 +135,22 @@ template<class T> static Out eval(const Box&b,Opt*op,bool guide){
     if(guide&&shs>0&&std::isfinite(part))for(int i=0;i<6;i++)o.w[i]+=part*sh[i]/shs;}
   double w2[6],L=loss(sum.g,sum.h,r,w2),v=lo(sum.v);for(int i=0;i<6;i++)o.w[i]+=w2[i];
   o.lb=v+K-(L+TL)*(1+1e-9);o.lb-=1e-12*(fabs(v)+fabs(K)+L+TL);o.val=guide?ub(full)*(lo(full)<0?-1:1):0;if(!std::isfinite(o.lb))o.lb=-INFINITY;return o;}
-// value of f at a point, as a ball (all terms), for the test of failures and for the self test
+static int count(const Box&b){int n=0;for(int i=DROP;i<4;i++)if(.5*(b.l[i]+b.h[i])<THR)n++;return n;}
+// guide: tries the values of n; the conditions on c only save time (an n that can hardly succeed is not tried)
+static Out choose(const Box&b,double need,Opt*op,int&n){double c[4];for(int i=0;i<4;i++)c[i]=.5*(b.l[i]+b.h[i]);int m=4-DROP,L[7]={b.n>=0?b.n:count(b),count(b),0,1,2,3,4};Out best;double sc=-INFINITY;n=-1;
+  for(int q=0;q<7;q++){int k=L[q];bool old=k>m;for(int t=0;t<q;t++)if(L[t]==k)old=true;if(old)continue;if(q>1&&((k>0&&c[4-k]>1.3)||(k<m&&c[3-k]<.12)))continue;
+    Opt o2[41];Out o=eval<double>(b,k,o2,true);double z=o.val>0&&std::isfinite(o.val)?o.lb/o.val:-1e300;if(o.lb>need)z=INFINITY;if(n<0||z>sc){sc=z;best=o;n=k;memcpy(op,o2,sizeof o2);}if(o.lb>need)break;}
+  return best;}
+// value of f at a point (here S = the indices with c_i < THR), as a ball (all terms), for the test of failures and for the self test
 static R point(const double*c){int S=0;double lost=0;for(int i=DROP;i<4;i++)if(c[i]<THR){S|=1<<i;lost+=2*max(0.,-log2(c[i]));}PREC=(slong)(90+lost);Pt<R> p;for(int i=0;i<4;i++)p.a[i]=R(c[i]);R A(c[4]),B(c[5]);sc(A,p.s[1],p.c[1]);sc(B,p.s[2],p.c[2]);sc(A+B,p.s[3],p.c[3]);
   for(int k=1;k<4;k++)p.c[k]=p.c[k]*R(FAC);R h(0.);R g[4];for(int k=1;k<4;k++)g[k]=k==3?p.c[k]:-p.c[k];
   for(const Raw&w:GR[DROP][0].size()?vector<Raw>([]{vector<Raw> v;for(Grp&u:GR[DROP][0])v.push_back(u.raw[0]);return v;}()):vector<Raw>()){R m(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(w.n[i]&&w.n[j]){R t=p.a[i]*p.a[j]*R(double(w.n[i]*w.n[j]));m=m+(i==j?t:t*g[i^j]);}h=h+ex(-m)*R(w.c);}
   for(int i=0;i<4;i++)if(S>>i&1)h=h*inv(p.a[i])*inv(p.a[i]);return h;}
 static bool outside(const Box&x){const double e=1e-9;for(int i=DROP;i<3;i++)if(x.h[i]<x.l[i+1])return true;if(x.l[1]>x.h[2]+x.h[3]+4.5+e)return true;if(!DROP&&x.l[0]>x.h[1]+x.h[2]+x.h[3]+8+e)return true;return x.l[4]+x.l[5]>3.141592653589794+e;}
 static vector<Box> start(){int N[6]={DROP?1:12,7,5,5,5,5};double W[6]={2.4,1.8,.8,.8,.6284,.6284};vector<Box> v;long tot=1;for(int n:N)tot*=n;for(long k=0;k<tot;k++){long x=k;Box b;for(int i=0;i<6;i++){int j=x%N[i];x/=N[i];b.l[i]=j*W[i];b.h[i]=(j+1)*W[i];}
-    if(DROP){b.l[0]=0;b.h[0]=0;}if(!outside(b))v.push_back(b);}unsigned long long s=20261223;for(size_t i=v.size()-1;i>0;i--){s=s*6364136223846793005ULL+1442695040888963407ULL;std::swap(v[i],v[(s>>33)%(i+1)]);}return v;}
+    if(DROP){b.l[0]=0;b.h[0]=0;}if(outside(b))continue;if(DROP||b.l[0]+b.l[1]+b.l[2]+b.l[3]>0){v.push_back(b);continue;}
+    for(int z=0;z<64;z++){Box y=b;for(int i=0;i<6;i++)(z>>i&1?y.l[i]:y.h[i])=.5*(b.l[i]+b.h[i]);if(!outside(y))v.push_back(y);}} // the boxes at a = 0 need the longest computation: cut into 64
+  unsigned long long s=20261223;for(size_t i=v.size()-1;i>0;i--){s=s*6364136223846793005ULL+1442695040888963407ULL;std::swap(v[i],v[(s>>33)%(i+1)]);}return v;}
 static int pick(const Out&o){int s=-1;double z=-1;for(int i=DROP;i<6;i++){double q=std::isfinite(o.w[i])?o.w[i]:1e300;if(q>z){z=q;s=i;}}return s;}
 static double el(){static auto t0=std::chrono::steady_clock::now();return std::chrono::duration<double>(std::chrono::steady_clock::now()-t0).count();}
 // two-variable lemma for 0.48 <= b <= 2 (b <= 0.48 is done by hand): with N = (exp(-(x-b)^2)+exp(-(x+b)^2))/2 - exp(-x^2-b^2) and P = 1-exp(-b^2):
@@ -152,22 +166,27 @@ int main(int ac,char**av){const char*mode=ac>1?av[1]:"self";long part=ac>2?atol(
   if(is("three"))DROP=1;if(is("control"))FAC=1.25;double need=DROP?1e-3:0;
   if(is("self")){unsigned long long s=99;auto U=[&](double a,double b){s=s*6364136223846793005ULL+1442695040888963407ULL;return a+(b-a)*((s>>11)*0x1p-53);};bool ok=true;
     {double c[6]={0x1p-12,0x1p-12,0x1p-12,0x1p-12,M_PI/3,M_PI/3};R f=point(c);double l=lo(f),h=hi(f);bool g=l>3.7499&&h<3.7501;ok&=g;printf("limit at small equal masses and equal angles: %.9f (exact 15/4) %s\n",l,g?"ok":"WRONG");}
-    for(DROP=0;DROP<2;DROP++){long bad=0,n=0,pos=0;double wm=0;for(int t=0;t<(DROP?150:350);t++){double c[6];c[3]=U(0,3)*U(0,1);c[2]=c[3]+U(0,4-c[3])*U(0,1);c[1]=c[2]+U(0,c[3]+4.5)*U(0,1);c[0]=DROP?0:c[1]+U(0,c[2]+c[3]+8)*U(0,1)*U(0,1);c[4]=U(0,M_PI);c[5]=U(0,M_PI-c[4]);double wd=pow(10,U(-2,-.2));
-      Box x;for(int i=0;i<6;i++){double q=wd*U(0,1);x.l[i]=max(0.,c[i]-q);x.h[i]=c[i]+q;}if(DROP)x.l[0]=x.h[0]=0;Opt op[41];eval<double>(x,op,true);Out o=eval<R>(x,op,false);if(o.lb>0)pos++;double ce[6];int S=0;for(int i=0;i<6;i++)ce[i]=.5*(x.l[i]+x.h[i]);for(int i=DROP;i<4;i++)if(ce[i]<THR)S|=1<<i;
+    for(DROP=0;DROP<2;DROP++){long bad=0,n=0,pos=0;double wm=0;for(int t=0;t<(DROP?160:400);t++){double c[6];c[3]=U(0,3)*U(0,1);c[2]=c[3]+U(0,4-c[3])*U(0,1);c[1]=c[2]+U(0,c[3]+4.5)*U(0,1);c[0]=DROP?0:c[1]+U(0,c[2]+c[3]+8)*U(0,1)*U(0,1);c[4]=U(0,M_PI);c[5]=U(0,M_PI-c[4]);double wd=pow(10,U(-2,-.2));
+      Box x;for(int i=0;i<6;i++){double q=wd*U(0,1);x.l[i]=max(0.,c[i]-q);x.h[i]=c[i]+q;}if(DROP)x.l[0]=x.h[0]=0;Opt op[41];int k=t%(5-DROP),S=0;for(int i=4-k;i<4;i++)S|=1<<i;eval<double>(x,k,op,true);Out o=eval<R>(x,k,op,false);if(o.lb>0)pos++;
       for(int u=0;u<6;u++){double y[6];for(int i=0;i<6;i++)y[i]=u<3?(U(0,1)<.5?x.l[i]:x.h[i]):U(x.l[i],x.h[i]);bool z=false;for(int i=DROP;i<4;i++)if(y[i]==0)z=true;if(z)continue;R f=point(y);for(int i=DROP;i<4;i++){bool in=S>>i&1,sm=y[i]<THR;if(in&&!sm)f=f*inv(R(y[i]))*inv(R(y[i]));if(!in&&sm)f=f*R(y[i])*R(y[i]);}
         n++;if(hi(f)<o.lb)bad++;if(o.lb>0)wm=max(wm,o.lb/hi(f));}}ok&=!bad;printf("%s: lower bound above the value at %ld of %ld points (must be 0); positive bound in %ld boxes; largest ratio bound/value %.4f\n",DROP?"three charges":"four charges",bad,n,pos,wm);}
+    for(DROP=0;DROP<2;DROP++){vector<Box> V=start();long miss=0;for(int t=0;t<4000;t++){double p[6],g=pow(U(0,1),3);p[3]=U(0,4)*g;p[2]=p[3]+U(0,4-p[3])*g;p[1]=p[2]+U(0,p[3]+4.5)*g;p[0]=DROP?0:p[1]+U(0,p[2]+p[3]+8)*g;p[4]=U(0,M_PI);p[5]=U(0,M_PI-p[4]);
+      bool f=false;for(const Box&x:V){f=true;for(int i=0;i<6;i++)f=f&&x.l[i]<=p[i]&&p[i]<=x.h[i];if(f)break;}if(!f)miss++;}printf("start boxes, %s: %ld of 4000 points of the set not covered (must be 0)\n",DROP?"three charges":"four charges",miss);ok&=!miss;}
     printf("LINE mode=self part=0 of=1 boxes=0 status=%s\n",ok?"CERTIFIED":"FAILED");return ok?0:1;}
   vector<Box> V=start(),st;Opt op[41];
-  if(is("size")||is("size3")){if(is("size3")){DROP=1;need=1e-3;V=start();}unsigned long long s=77+part;auto rn=[&]{s=s*6364136223846793005ULL+1442695040888963407ULL;return s>>33;};double A=0,B=0,Lf=0,by[5]={0,0,0,0,0},rj=0,m3[8]={0,0,0,0,0,0,0,0};long n=0,ev=0;while(el()<lim){Box x=V[rn()%V.size()];double w=1,t=0;for(int dep=0;dep<200;dep++){if(outside(x))break;ev++;t+=w;Out o=eval<double>(x,op,true);bool ok=o.lb>need;if(ok){Out q=eval<R>(x,op,false);if(!(q.lb>need)){rj+=w;ok=false;}}if(ok){Lf+=w;int k=0;for(int i=DROP;i<4;i++)if(.5*(x.l[i]+x.h[i])<THR)k++;by[k]+=w;m3[min(7,(int)(.5*(x.l[2]+x.h[2])/.5))]+=w;break;}int d=pick(o);double m=.5*(x.l[d]+x.h[d]);if(rn()&1)x.h[d]=m;else x.l[d]=m;w*=2;}n++;A+=t;B+=t*t;}
-    double c=(double)V.size()/n;printf("start boxes %zu, descents %ld: about %.3g boxes (statistical error %.2g), accepted %.3g, rejected by Arb after the guide %.2g, %.1f microseconds per box, %.3g core hours; accepted by number of small charges 0..4:",V.size(),n,A*c,c*sqrt(max(0.,B-A*A/n)),Lf*c,rj*c,el()/ev*1e6,A*c*el()/ev/3600);for(double z:by)printf(" %.2g",z*c);printf("; by a3/0.5:");for(double z:m3)printf(" %.2g",z*c);puts("");return 0;}
+  if(is("print")){unsigned long long s=4711+part;auto rn=[&]{s=s*6364136223846793005ULL+1442695040888963407ULL;return s>>33;};for(int t=0;t<400;t++){Box x=V[rn()%V.size()];int dep=rn()%40;for(int q=0;q<dep;q++){int n;Out o=choose(x,need,op,n);x.n=n;int d=pick(o);double m=.5*(x.l[d]+x.h[d]);if(rn()&1)x.h[d]=m;else x.l[d]=m;}
+      if(outside(x))continue;int n=t%5;eval<double>(x,n,op,true);Out o=eval<R>(x,n,op,false);printf("BOX %d",n);for(int i=0;i<6;i++)printf(" %.17g %.17g",x.l[i],x.h[i]);printf(" %.17g\n",o.lb);}return 0;}
+  if(is("size")){unsigned long long s=77;auto rn=[&]{s=s*6364136223846793005ULL+1442695040888963407ULL;return s>>33;};double A=0,B=0,by[5]={0,0,0,0,0},rj=0,K=part<0?(double)V.size():1;long n=0,ev=0;
+    while(el()<lim){Box x=V[part<0?rn()%V.size():part%V.size()];double w=1,t=0;for(;;){if(outside(x))break;ev++;t+=w;int k;Out o=choose(x,need,op,k);x.n=k;if(o.lb>need){if(eval<R>(x,k,op,false).lb>need){by[k]+=w;break;}rj+=w;}int d=pick(o);double m=.5*(x.l[d]+x.h[d]);if(rn()&1)x.h[d]=m;else x.l[d]=m;w*=2;}n++;A+=t;B+=t*t;}
+    double me=A/n,sd=sqrt(max(0.,B/n-me*me)/n);printf("estimate for %s: %.3g boxes (statistical error %.2g, %ld descents), rejected by Arb after the guide %.2g, %.0f microseconds a box here, %.3g core hours; accepted with n = 0..4:",part<0?"all start boxes":"one start box",me*K,sd*K,n,rj*K/n,el()/ev*1e6,me*K*el()/ev/3600);for(double z:by)printf(" %.2g",z*K/n);puts("");return 0;}
   if(is("control")){double y[6]={3.6,2.7,2,.4,2.1994,.3142};for(size_t q=0;q<V.size();q++){bool in=true;for(int i=0;i<6;i++)in=in&&V[q].l[i]<=y[i]&&y[i]<=V[q].h[i];if(in)std::swap(V[0],V[q]);}} // the centre of this box is in the set and the changed function is about -1.0 there
   long nb=0,leaves=0,done=0,mine=0;double mn=1e300;int status=0;char msg[300]="";
-  for(size_t q=0;q<V.size()&&!status;q++){if((long)(q%np)!=part)continue;mine++;st.assign(1,V[q]);while(!st.empty()){if((nb&63)==0&&el()>lim){status=2;break;}Box x=st.back();st.pop_back();if(outside(x))continue;nb++;Out o=eval<double>(x,op,true);
-      if(o.lb>need){Out z=eval<R>(x,op,false);if(z.lb>need){leaves++;mn=min(mn,z.lb);continue;}}
+  for(size_t q=0;q<V.size()&&!status;q++){if((long)(q%np)!=part)continue;mine++;st.assign(1,V[q]);while(!st.empty()){if((nb&63)==0&&el()>lim){status=2;break;}Box x=st.back();st.pop_back();if(outside(x))continue;nb++;int k;Out o=choose(x,need,op,k);x.n=k;
+      if(o.lb>need){Out z=eval<R>(x,k,op,false);if(z.lb>need){leaves++;mn=min(mn,z.lb);continue;}}
       double c[6],w=0;for(int i=0;i<6;i++){c[i]=.5*(x.l[i]+x.h[i]);w=max(w,x.h[i]-x.l[i]);}
       Box z0;for(int i=0;i<6;i++)z0.l[i]=z0.h[i]=c[i]; // a box whose centre is not in the set is never called a failure, it is cut again
       if(!(o.val>need+1e-6)&&!outside(z0)){R f=point(c);if(hi(f)<=need){status=1;snprintf(msg,sizeof msg," value<=%.4g at a=(%.5f,%.5f,%.5f,%.5f) A=%.5f B=%.5f",hi(f),c[0],c[1],c[2],c[3],c[4],c[5]);break;}}
       if(w<1e-5){status=1;snprintf(msg,sizeof msg," box too small at a=(%.5f,%.5f,%.5f,%.5f) A=%.5f B=%.5f",c[0],c[1],c[2],c[3],c[4],c[5]);break;}
       int s=pick(o);Box y=x;double m=.5*(x.l[s]+x.h[s]);x.h[s]=m;y.l[s]=m;st.push_back(x);st.push_back(y);}if(!status)done++;}
-  const char*res=status==0?"CERTIFIED":status==1?"FAILED":"INCOMPLETE";printf("LINE mode=%s part=%ld of=%ld start=%ld finished=%ld boxes=%ld accepted=%ld smallest=%.3g seconds=%.0f status=%s%s\n",mode,part,np,mine,done,nb,leaves,mn,el(),res,msg);
+  const char*res=status==0?"CERTIFIED":status==1?"FAILED":"INCOMPLETE";printf("LINE mode=%s part=%ld of=%ld starts=%zu mine=%ld finished=%ld boxes=%ld evaluations=%ld accepted=%ld smallest=%.3g seconds=%.0f status=%s%s\n",mode,part,np,V.size(),mine,done,nb,evals,leaves,mn,el(),res,msg);
   return is("control")?(status==1?0:1):(status?1:0);}
