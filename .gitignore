@@ -1,0 +1,10 @@
+__pycache__/
+.*/
+!.github/
+.DS_Store
+*.log
+*.aux
+*.out
+programs/first
+programs/second
+programs/lines_*.txt

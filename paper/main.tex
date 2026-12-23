@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Str}{\operatorname{Str}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Rl}{\operatorname{Re}}
+\newcommand{\La}{\Lambda}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}\newcommand{\bA}{\bar A}\newcommand{\bz}{\bar z}\newcommand{\hq}{\hat q}
+\newcommand{\SO}{\mathrm{SO}}\newcommand{\SU}{\mathrm{SU}}\newcommand{\U}{\mathrm{U}}\newcommand{\USp}{\mathrm{USp}}
+\emergencystretch=1.5em
+% ---- numbers of the final run of the two interval programs; fill in before release
+\newcommand{\FirstRun}{\textbf{[number of boxes: to be filled in from the final run]}}
+\newcommand{\SecondRun}{\textbf{[number of boxes: to be filled in from the final run]}}
+\title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a classical Minkowski vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken, the one-loop vacuum energy is finite. In all examples it was found to be negative, in general by numerical evaluation. We prove three statements about such vacua. (i) For every gauging with an action the mass-squared operator on the $2^8$ states is at most a two-body operator. Hence the supertraces of $\M^2$, $\M^4$ and $\M^6$ vanish at every such vacuum; for $\M^6$ this was known under two assumptions, an unbroken $\U(1)$ and masses given by charges. (ii) If a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant and its four neutral vectors are massless, then the masses are lengths of sums of charge vectors, any three charges lie in a Euclidean plane, and the matrix of scalar products is one of two explicit types: four vectors in a plane, or the type of the moduli space of the $\SO^*(8)$ gauging. (iii) If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors, which include all Cremmer--Scherk--Schwarz vacua, the proof of (iii) is by hand. For the second type it is computer-assisted: a compact part of the parameter space is covered by interval arithmetic, with two independent programs. We also show that vanishing supertraces and the absence of tachyons alone do not fix the sign. The sign at vacua with a smaller unbroken torus remains open. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{The question and the result}
+Maximal supergravity in four dimensions can be gauged in many ways. Some gaugings have classical vacua with zero cosmological constant and all eight supersymmetries broken. The first examples come from the reduction of Cremmer, Scherk and Schwarz \cite{CSS}; others were found by Dall'Agata and Inverso \cite{DI} and by Catino, Dall'Agata, Inverso and Zwirner \cite{CDIZ}. The one-loop vacuum energy at such a vacuum is
+\begin{equation}\label{V1}V_1=\frac1{64\pi^2}\Str\M^4\log\M^2,\qquad \Str f(\M^2)=\sum_{\text{states}}(-1)^{2J}(2J+1)f(m^2),\end{equation}
+where $J$ is the spin. Dall'Agata and Zwirner \cite{DZ} proved that $\Str\M^2=\Str\M^4=0$ at all classical Minkowski vacua, partly with computer algebra, so that $V_1$ is finite and does not depend on a scale. Under two assumptions (an unbroken $\U(1)$, and masses given by charges) they also proved $\Str\M^6=0$ and $\Str\M^8>0$. They found $V_1<0$ in their examples, with partial analytical arguments and by numerical evaluation, and asked for a general proof. In \cite{CDIZ} the same sign was found numerically at all known vacua. For the vacua of Cremmer, Scherk and Schwarz with four arbitrary masses the authors write that they were not able to prove it analytically.
+
+\begin{theorem}\label{main} Consider a gauged maximal supergravity in four dimensions that has an action, at a classical Minkowski vacuum with all supersymmetry broken.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] The mass-squared operator on the $2^8$ states is at most a two-body operator. Hence $\Str\M^2=\Str\M^4=\Str\M^6=0$.
+\item[(ii)] Suppose that a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant and that its four neutral vectors are massless, as at all Cremmer--Scherk--Schwarz vacua and at every vacuum with an unbroken $\U(1)^4$ that acts faithfully on the gravitini. Then the squared masses are the squares of sums of charge vectors, any three charges lie in a Euclidean plane, and the Gram matrix is that of four plane vectors or that of the $\SO^*(8)$ moduli space.
+\item[(iii)] If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. The proof is by hand for plane vectors; it is computer-assisted (interval arithmetic) in the second case.
+\end{enumerate}
+\end{theorem}
+
+The precise setting is as follows. ``Has an action'' means that the embedding tensor is in the $\mathbf{912}$ and satisfies the quadratic constraints. A vacuum is a point with $V=0$ and $dV=0$; tachyons are allowed in (i) and (ii). The $2^8$ states contain the goldstinos and the Goldstone bosons, each with the mass of the gravitino or vector that absorbs it; this and the notion of a two-body operator are explained in Section~\ref{fock}. The Gram matrix of the second type is, up to the signs and the order of the charges $q_1,\dots,q_4$,
+\begin{equation}\label{G}q_i\cdot q_j=a_ia_j\rho_{ij},\quad \rho_{ii}=1,\quad \rho_{12}=\rho_{34}=-\cos A,\ \ \rho_{13}=\rho_{24}=-\cos B,\ \ \rho_{14}=\rho_{23}=-\cos C,\end{equation}
+with $A+B+C=\pi$ and with the gravitino masses $a_i$. For $A,B,C>0$ this matrix has a negative eigenvalue: only the triples of charges are Euclidean, and states with four charges can be tachyonic. Statement (iii) says that wherever they are not, the sign is still negative.
+
+\subsection{What was known and what is new}
+The charge formula for the masses, the family of vacua of the $\SO^*(8)=\SO(6,2)$ gauging with its masses, the vanishing of $\Str\M^6$ under the two assumptions, and the numerical evidence for the sign are due to \cite{DZ,CDIZ}. What we add to these papers is the two-body theorem and with it $\Str\M^6=0$ without these assumptions; the classification in (ii); and the proof of the sign in (iii).
+
+For M-theory on flat manifolds Aparici, Basile, Valeixo Bento and Montero \cite{ABVM} proved in October 2026 that the one-loop energy is never positive, with a perfect square that is closely related to equation \eqref{prod} below. For flat compactifications the result on the sign is theirs. A Cremmer--Scherk--Schwarz reduction with a twist in $\USp(8)$ is the case that we need here, for the four-dimensional theory and without the tower of Kaluza--Klein states.
+
+\subsection{What is not proved}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The sign at vacua where the unbroken torus has rank less than four. One such vacuum, with symmetry $\SO(3)\times\SO(3)$, is treated in Section~\ref{so3}; its neighbours are not.
+\item That the neutral vectors are always massless in (ii). We assume it.
+\item A proof by hand of the inequality for the second type of Gram matrix.
+\item Anything about gaugings without an action, about higher loops, or about massive string or Kaluza--Klein states.
+\end{itemize}
+
+\section{The mass-squared operator is a two-body operator}
+\subsection{States and operators}\label{fock}
+We use the conventions of \cite{DZ}, whose equation numbers are quoted as (2.13), (A.4) and so on; the mass matrices go back to \cite{dWST,LST}. The fermion shifts are $A_{ij}=A_{ji}$ and $A_i{}^{jkl}$, antisymmetric in $jkl$ with $A_i{}^{ikl}=0$. We write $A^{ij}$ and $\bA^i{}_{jkl}$ for the complex conjugates.
+
+Give each goldstino the mass of its gravitino and each Goldstone boson the mass of its vector. Then the states of helicity $2-\frac n2$ form $\La^n=\La^n(\C^8)$ for $n=0,\dots,8$, and
+\begin{equation}\label{Str}\Str f=\sum_{n=0}^8(-1)^n\tr_{\La^n}f(\M^2).\end{equation}
+Let $b_i^\dagger,b_i$ be fermionic creation and annihilation operators on $\La(\C^8)$. A tensor $T_{i_1\dots i_k}{}^{j_1\dots j_k}$, antisymmetric in its lower and in its upper indices, has the lift
+\[[T]=\frac1{(k!)^2}\,T_{i_1\dots i_k}{}^{j_1\dots j_k}\,b^\dagger_{i_1}\cdots b^\dagger_{i_k}b_{j_k}\cdots b_{j_1}.\]
+This is a \emph{$k$-body operator}. On $\La^n$, with brackets of unit weight,
+\begin{equation}\label{lift}[T]_{i_1\dots i_n}{}^{j_1\dots j_n}=\tbinom nk^2(n-k)!\;T_{[i_1\dots i_k}{}^{[j_1\dots j_k}\delta_{i_{k+1}}^{j_{k+1}}\cdots\delta_{i_n]}^{j_n]}.\end{equation}
+The factor is $4$ for $(n,k)=(2,1)$; $18,9$ for $(3,1),(3,2)$; $96,72,16$ for $(4,1),(4,2),(4,3)$. A number $c$ stands for $c$ times the identity, and $n!\,\delta^{[j_1}_{[i_1}\cdots\delta^{j_n]}_{i_n]}$ is the identity.
+
+\begin{lemma}\label{strlemma} If $T$ has $k<8$ bodies, then $\sum_n(-1)^n\tr_{\La^n}[T]=0$.\end{lemma}
+\begin{proof} $\tr_{\La^n}[T]=\binom{8-k}{n-k}\tr T$ and $\sum_n(-1)^n\binom{8-k}{n-k}=\pm(1-1)^{8-k}=0$.\end{proof}
+
+Define
+\begin{gather*}h_i{}^j=2A_{ik}A^{jk},\quad\tau=h_i{}^i,\quad B_i{}^l=A_i{}^{abc}\bA^l{}_{abc},\quad C_i{}^k=\bA^m{}_{iab}A_m{}^{kab},\quad a=B_i{}^i=C_i{}^i,\\
+E_{ij}{}^{kl}=A_i{}^{kab}\bA^l{}_{jab},\qquad W_{ij}{}^{kl}=-(E_{ij}{}^{kl}-E_{ji}{}^{kl}-E_{ij}{}^{lk}+E_{ji}{}^{lk}),\\
+F_{ij}{}^{kl}=\bA^t{}_{ijs}A_t{}^{kls},\qquad I_{ijk}{}^{mnp}=\bA^r{}_{ijk}A_r{}^{mnp}.\end{gather*}
+By (2.17) the squared gravitino masses are the eigenvalues of $h$.
+
+\begin{theorem}\label{two} At a Minkowski vacuum of a gauged maximal supergravity with an action, on $\La^n$ for all $n$,
+\begin{equation}\label{T4}\M^2=\tfrac{n+1}2[h]-\tfrac12[W].\end{equation}\end{theorem}
+Since $n[h]=[h]+(\text{a two-body operator})$ on $\La^n$, the right side contains one-body and two-body operators only. So $(\M^2)^p$ has at most $2p$ bodies, and Lemma~\ref{strlemma} gives $\Str\M^{2p}=0$ for $p\le3$. This proves part (i) of Theorem~\ref{main}.
+
+\subsection{What the constraints give at a vacuum}
+Constraint (A.3) reads $9C-B-a=0$. In the contraction $Y_{ik}^{kj}=0$ of (A.1) the terms with one factor $A_{ij}$ and one factor $A_i{}^{jkl}$ vanish, because $A_i{}^{jkl}$ is traceless and antisymmetric. There remains $C-B-\tau+8h=0$. Together
+\[B=9h+\tfrac18(a-9\tau),\qquad C=\tfrac19(B+a).\]
+The potential is proportional to $a-9\tau$. So $V=0$ gives
+\begin{equation}\label{BC}B=9h,\qquad C=h+\tau,\qquad a=9\tau,\end{equation}
+which are (A.7) and (A.8). We use three more facts.
+
+(L) Locality of the gauging, (2.4): the components of the dressed embedding tensor along the $70$ non-compact generators are, up to one factor, $t_{ij}{}^{klmn}=\delta_{[i}^{[k}A_{j]}{}^{lmn]}$ and the dual complex conjugate, because the product of the representation of antisymmetric pairs with the $\mathbf{70}$ contains the representation of $A_i{}^{jkl}$ once and those of $A_{ij}$, $A^{ij}$ and $\bA^i{}_{jkl}$ not at all; for an orthonormal real basis $\alpha$ of the $70$ this gives $70$ vectors $(z_\alpha,\bz_\alpha)\in\C^{28}\oplus\C^{28}$ which are mutually orthogonal for the symplectic form.
+
+(X) Constraint (A.4). In the notation above it reads on $\La^3$
+\begin{equation}\label{X}[I]-II+\tfrac14[W]-\tfrac12[C]+\tfrac a6=0,\end{equation}
+where $II=9A_{[i}{}^{[np|r|}\bA^{m]}{}_{jk]r}$ is the sum of nine signed terms. To see this, note that the second term of (A.4) is $-II$; the third is $-9\,\delta_{[i}^{[m}E_{jk]}{}^{np]}$ with $E_{[jk]}{}^{[np]}=-\frac14W_{jk}{}^{np}$, which is $+\frac14[W]$ by \eqref{lift}; the fourth is $-9\,\delta\delta C=-\frac12[C]$; the last is $\frac a6$.
+
+(S) Stationarity (2.9). With the constraint (A.2) it implies (A.13),
+\[\epsilon_{mnpabcde}A_j{}^{kab}A_k{}^{cde}=-24A_{jk}\bA^k{}_{mnp}.\]
+Indeed (A.9), a projection of (A.2), contains two more terms, and these cancel by (A.12), which is (2.9) combined with the projection (A.10) of (A.2). Stationarity also implies that the Goldstone directions are null vectors of the scalar mass matrix.
+
+\subsection{Proof of Theorem~\ref{two}}
+For $n=0$ both sides are $0$, for $n=1$ the right side is $h$.
+
+\paragraph{Vectors, $n=2$.} The first term of (2.13) is $-\frac16A_{[i}{}^{npq}\delta_{j]}^{[k}\bA^{l]}{}_{npq}=\frac16B_{[i}{}^{[k}\delta_{j]}^{l]}=\frac1{24}[B]$, the second is $\frac12E_{[ij]}{}^{[kl]}=-\frac18W$. So $4\M_{ij}{}^{kl}=\frac16[B]-\frac12[W]$. On the other hand, one antisymmetrization is enough in the product
+\[t_{ij}{}^{klmn}\,\bar t^{\,i'j'}{}_{klmn}=\delta_i^{[k}A_j{}^{lmn]}\,\delta^{i'}_k\bA^{j'}{}_{lmn}\Big|_{[ij],[i'j']}=\tfrac14\bigl(\delta_i^{i'}B_j{}^{j'}-3E_{ji}{}^{i'j'}\bigr)\Big|_{[ij],[i'j']}=\tfrac38\Bigl(\tfrac16[B]-\tfrac12W\Bigr).\]
+Hence $4\M_{ij}{}^{kl}=64\sum_K t_{ij}{}^K\,\bar t^{\,kl}{}_K$, summed over ordered $K=(klmn)$. In the normalization of \cite{DZ} the $56\times56$ matrix (2.12), written in the basis of ordered pairs, has to be multiplied by $2$. Its upper left block is then $32\,t\,t^\dagger=\sum_\alpha z_\alpha z_\alpha^\dagger$, the block (2.14) is $32\,t\,{*}t^T$ up to a sign that is a convention, and the whole matrix is $\sum_\alpha V_\alpha V_\alpha^\dagger$ with $V_\alpha=(z_\alpha,\bz_\alpha)$. Its non-zero eigenvalues are those of the Gram matrix $V_\alpha^\dagger V_\beta=2\Rl z_\alpha^\dagger z_\beta$. By (L) $z_\alpha^\dagger z_\beta$ is real, so this is $2z_\alpha^\dagger z_\beta$, and its non-zero eigenvalues are those of $2\sum_\alpha z_\alpha z_\alpha^\dagger$. So the $28$ physical squared masses are the eigenvalues of $4\M_{ij}{}^{kl}=\frac16[B]-\frac12[W]=\frac32[h]-\frac12[W]$.
+
+\paragraph{Spin $\frac12$, $n=3$.} In the basis of ordered triples the matrix is $6M$ with $M$ from (2.19). Then
+\[(6M)(6M)^\dagger=\tfrac1{12}\,\epsilon^{ijkpqr[lm}\bA^{n]}{}_{pqr}\;\epsilon_{i'j'k'p'q'r'lm}A_n{}^{p'q'r'}=\tfrac1{36}(X_1+2X_2),\]
+where $X_1$ has the index $n$ on $\bA$ and $X_2$ comes from the two other terms of the bracket. In $X_1$ the two $\epsilon$ share two indices, which gives $2$ times a determinant of six $\delta$'s. We expand it according to the number $s$ of $\delta$'s that connect $pqr$ with $p'q'r'$. The number of terms is $\binom3s^2s!\,((3-s)!)^2$, the sign is $(-1)^{3-s}$, and we get
+\[X_1=2Y,\qquad Y=6a-18[C]+36[F]-36[I].\]
+In $X_2$ the two $\epsilon$ share one index: $X_2=-\det(\delta)\,\bA^l{}_{pqr}A_n{}^{p'q'r'}$ with seven upper indices $ijkpqrn$ and seven lower ones $i'j'k'p'q'r'l$. Since $\bA^l{}_{lqr}=0$, the index $l$ is connected with $n$ or with one of $ijk$, and in the second case $n$ is connected with one of $i'j'k'$. The first case gives $Y$. The second has one more minus sign and, for $s=3,2,1$, the terms $6[B]$, $-18[W]$, $36\,II$; for $s=2$ the tensor is $A_{i}{}^{j'ab}\bA^{j}{}_{i'ab}$, which antisymmetrizes to $+W$. So $X_2=-Y+6[B]-18[W]+36II$ and
+\begin{equation}\label{MM}(6M)(6M)^\dagger=\tfrac13[B]-[W]+2\,II.\end{equation}
+Let $V$ be an eigenvector, $\sqrt2A_{ij}V^j=m\bar V_i$ with $m>0$. By (S) the goldstino $G=A_i{}^{jkl}V^i$ satisfies $(6M)\bar G=-2mG$, see (2.24); its norm in the basis of ordered triples is $\frac16V\!BV^\dagger=\frac32m^2$ by \eqref{BC}, and different goldstinos are orthogonal. (If some supersymmetry is unbroken and $m=0$, this norm is zero; then $G=0$ and there is nothing to subtract.) The matrix (2.22) for the physical fermions is zero on the goldstinos and equal to $6M$ on their complement. With the mass $m$ for each goldstino the squared mass matrix is therefore
+\[(6M)(6M)^\dagger-\sum_\alpha(4m_\alpha^2-m_\alpha^2)\,\frac{G_\alpha G_\alpha^\dagger}{3m_\alpha^2/2}=(6M)(6M)^\dagger-2[I].\]
+By \eqref{MM}, \eqref{X} and \eqref{BC} this is
+\[\tfrac13[B]-[W]+2(II-[I])=\tfrac13[B]-\tfrac12[W]-[C]+\tfrac a3=3[h]-\tfrac12[W]-[h]-3\tau+3\tau=2[h]-\tfrac12[W].\]
+The three-body terms cancel because of the quadratic constraint (A.4).
+
+\paragraph{Scalars, $n=4$.} In the basis of ordered quadruples (2.15) has to be multiplied by $24$. By \eqref{lift} its terms are
+\begin{equation}\label{sc}-\tfrac12[W]-\tfrac12[F]-III+\tfrac{5a}{24}-\tfrac\tau4,\qquad III=16\,A_{[i}{}^{[mnp}\bA^{q]}{}_{jkl]}.\end{equation}
+The physical scalars are real: $\phi=J\phi$, where $J$ is complex conjugation followed by the duality of $\La^4$. A hermitian matrix $K$ defines on them the same quadratic form as $\frac12(K+JKJ)$. The Goldstone directions are the images of the vectors under $t$. By the paragraph on vectors the Gram matrix $V_\alpha^\dagger V_\beta$, seen as an operator on the real space of scalars, is $32(g+JgJ)$ with $g_K{}^L=\sum_{i<j}\bar t^{\,ij}{}_K\,t_{ij}{}^L$. Its non-zero eigenvalues are the squared masses of the vectors, its range is the space of Goldstone directions, and there the scalar mass matrix vanishes. So the squared mass matrix, with the mass of the vector for each Goldstone boson, is the symmetrized form of $\eqref{sc}+64g$. Now
+\[64g=32\,\bar t^{\,ab}t_{ab}=16\bigl(\delta_{[i}^{[m}I_{jkl]}{}^{npq]}-A_{[i}{}^{[npq}\bA^{m]}{}_{jkl]}\bigr)=[I]+III ,\]
+because moving $m$ behind $npq$ gives a minus sign. So $III$ cancels. For a hermitian $k$-body operator,
+\begin{equation}\label{conj}J[T]J=\sum_{r=0}^k(-1)^r\,[T^{(r)}],\qquad T^{(r)}{}_{i_1\dots i_r}{}^{j_1\dots j_r}=\tfrac1{(k-r)!}T_{i_1\dots i_ra_{r+1}\dots a_k}{}^{j_1\dots j_ra_{r+1}\dots a_k}.\end{equation}
+It is enough to check this for $[T]=n_1n_2\cdots n_k$ with occupation numbers in an arbitrary orthonormal basis, since these operators span; there $J$ exchanges occupied and empty states and the formula is $\prod(1-n_i)=\sum_R(-1)^{|R|}\prod_{i\in R}n_i$. The partial traces are $I\to F\to C\to a$ and, because $A_i{}^{jkl}$ is traceless, $W\to B+C\to 2a$. So the symmetrized operators are
+\[[I]\to\tfrac12[F]-\tfrac14[C]+\tfrac a{12},\qquad[F]\to[F]-\tfrac12[C]+\tfrac a4,\qquad[W]\to[W]-\tfrac12[B+C]+\tfrac a2.\]
+The sum of all terms is $-\frac12[W]+\frac14[B+C]-\frac a{12}-\frac\tau4$. With \eqref{BC}, $[B+C]=10[h]+4\tau$ on $\La^4$, and the constants cancel: $\tau-\frac34\tau-\frac14\tau=0$. The result is $\frac52[h]-\frac12[W]$.
+
+\paragraph{The conjugate states, $n>4$.} The states in $\La^{8-n}$ are the CPT conjugates of those in $\La^n$, so $\M^2$ on $\La^{8-n}$ is $J\M^2J$. By \eqref{conj} and \eqref{BC}, on $\La^{8-n}$
+\[J\bigl(\tfrac{n+1}2[h]-\tfrac12[W]\bigr)J=\tfrac{n+1}2(\tau-[h])-\tfrac12\bigl(9\tau-10[h]-(8-n)\tau+[W]\bigr)=\tfrac{9-n}2[h]-\tfrac12[W].\]
+This is \eqref{T4} with $8-n$ in place of $n$. \hfill$\qed$
+
+\medskip
+The identities for general tensors in this proof, namely the expressions for (2.13), (2.14), (2.15), (2.19), (A.4), $64g$, the contraction of (A.1) and the three conjugations, are also checked by two programs in exact arithmetic (Section~\ref{prog}).
+
+\section{Vacua with a torus of rank four}\label{torus}
+We prove part (ii). Let $T\subset\SU(8)$ be a torus of rank four that leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant. All gravitini are massive, so $A_{ij}$ is an invariant non-degenerate symmetric form and the weights of $\C^8$ come in pairs of opposite sign. Since the rank is four, they are $\pm e_1,\dots,\pm e_4$ with independent $e_m$. We write $m^\pm$ for the corresponding basis vectors; $m,q,r,n,l$ are used for pairs and $s,t,u=\pm$ for signs. Only $A_{m^+m^-}=\mu_m$ is non-zero, and by a transformation in $\U(8)$, under which all equations used below are covariant, $\mu_m>0$. So $h$ is diagonal with entries $h_m=2\mu_m^2$.
+
+$A_i{}^{jkl}$ is non-zero only if the weights of $j,k,l$ add up to that of $i$. For three different indices this means $\{j,k,l\}=\{i,n^+,n^-\}$ with another pair $n$. Put $\alpha_{i,n}=A_i{}^{i\,n^+n^-}$. The equation $B=9h$ reads $\sum_n|\alpha_{i,n}|^2=3\mu_m^2$ for $i=m^\pm$.
+
+\emph{Step 1.} The four neutral vectors are the states $m^+m^-$. By \eqref{T4} their diagonal elements are
+$3h_m+2\Rl\sum_n\alpha_{m^+,n}\bar\alpha_{m^-,n}$. They vanish by assumption. By the Cauchy--Schwarz inequality the sum is at least $-3\mu_m^2$, with equality only if $\alpha_{m^-,n}=-\alpha_{m^+,n}$. So this holds, and we write $z_{mn}=\alpha_{m^+,n}$; thus $\alpha_{m^s,n}=s\,z_{mn}$. The whole neutral $4\times4$ block vanishes, since it is hermitian with eigenvalues $0$. A two-body operator that commutes with $T$ can change a state only by replacing one neutral pair by another one, and these matrix elements are zero. So $\M^2$ is diagonal on all states.
+
+\emph{Step 2.} For two different pairs \eqref{T4} gives on $m^sq^t$
+\[\M^2=h_m+h_q+x_{mq}+2st\,G_{mq},\quad x_{mq}=\mu_m^2+\mu_q^2-|z_{mq}|^2-|z_{qm}|^2,\quad G_{mq}=\sum_{n\ne m,q}\Rl z_{mn}\bz_{qn}.\]
+So a state with occupied indices $S$ has $\M^2=\sum_{i\in S}h_i+\sum_{i<j}v_{ij}$ with $v_{m^+m^-}=-2h_m$ and $v_{m^sq^t}=x_{mq}+2stG_{mq}$.
+
+\emph{Step 3.} By \eqref{X} and \eqref{BC}, \eqref{T4} on $\La^3$ is the same as $\M^2=[h]+2([I]-II)$. On a state $m^sq^tr^u$ with three different pairs, $[I]=0$ and
+\[II=-2\bigl(st\Rl z_{mr}\bz_{qr}+su\Rl z_{mq}\bz_{rq}+tu\Rl z_{qm}\bz_{rm}\bigr).\]
+We compare with Step 2 for all signs and get $x_{mq}+x_{mr}+x_{qr}=0$ and
+\begin{equation}\label{Gz}G_{mq}=2\Rl z_{mr}\bz_{qr}\qquad\text{for each }r\notin\{m,q\}.\end{equation}
+
+\emph{Step 4.} On a state $m^s\,n^+n^-$, $[I]=|z_{mn}|^2$ and $II=|z_{mn}|^2+2|z_{nm}|^2$, so $\M^2=h_m+2h_n-4|z_{nm}|^2$. By Step 2 it is $h_m+2x_{mn}$. Hence $x_{mn}=2(\mu_n^2-|z_{nm}|^2)$, and by symmetry $x_{mn}=2(\mu_m^2-|z_{mn}|^2)$.
+
+\emph{Step 5.} The goldstino of the gravitino $m^s$ has the components $s\,z_{mn}$ along the states $m^sn^+n^-$ and squared mass $h_m$. So $x_{mn}z_{mn}=0$. If $x_{mn}\ne0$, then $z_{mn}=0$ and $x_{mn}=2\mu_m^2>0$. So all $x_{mn}\ge0$, and the sums over triples in Step 3 vanish. Therefore all $x_{mn}=0$ and $|z_{mn}|=\mu_m$.
+
+So $\M^2=|q_S|^2$, where the state $S$ has the charge $q_S=\sum_{m^s\in S}s\,q_m$ and the scalar products are $q_m\cdot q_m=h_m$, $q_m\cdot q_q=G_{mq}$. For three pairs different from $l$, \eqref{Gz} with $r=l$ and $|z_{ml}|=\mu_m$ say that these three charges are the vectors $\sqrt2z_{ml}$ in the plane $\C=\R^2$.
+
+\emph{Step 6.} Let $\rho$ be a symmetric $4\times4$ matrix with $\rho_{ii}=1$ such that every triple is a Gram matrix of plane vectors. Write $\rho_{12}=\cos a$, $\rho_{13}=\cos b$, $\rho_{23}=\cos(a-b)$ and, with a suitable sign of $c$, $\rho_{14}=\cos c$, $\rho_{24}=\cos(a-c)$. The triple $134$ gives $\rho_{34}=\cos(b-c)$ or $\cos(b+c)$, the triple $234$ gives $\cos(b-c)$ or $\cos(2a-b-c)$. If $\rho_{34}=\cos(b-c)$, the matrix belongs to four plane vectors. Otherwise $\cos(b+c)=\cos(2a-b-c)$, so $a\equiv0$ or $a\equiv b+c$ modulo $\pi$. In the first case $c\to-c$ gives four plane vectors. In the second case, after $q_2\to-q_2$ if necessary, $\rho_{12}=\rho_{34}=\cos(b+c)$, $\rho_{13}=\rho_{24}=\cos b$, $\rho_{14}=\rho_{23}=\cos c$. Changing the signs of $q_1$ and $q_3$ and the order of the charges we obtain \eqref{G} with $A=b+c$, $B=-c$. Changing the signs of two charges replaces $A$ or $B$ by $A+\pi$ or $B+\pi$, and $(A,B)\to(-A,-B)$ changes nothing. So we may take $A,B\ge0$ and $A+B\le\pi$.
+
+\emph{The $\SO^*(8)$ moduli space.} The masses in \cite[(4.24)--(4.30)]{CDIZ} depend on $x_1,x_2,x_3>0$ and on $e_1,e_2,e_3$. Put $x_i^2=\tan\varphi_i$, $0<\varphi_i<\frac\pi2$. With the identity $(\tan\varphi-\tan\varphi')^2=(1+\tan^2\varphi)(1+\tan^2\varphi')\sin^2(\varphi-\varphi')$ the formulas give, up to signs of the charges, $\rho_{12}=\rho_{34}=\cos2(\varphi_1-\varphi_2)$, $\rho_{13}=\rho_{24}=\cos2(\varphi_1-\varphi_3)$, $\rho_{14}=\rho_{23}=\cos2(\varphi_2-\varphi_3)$, and four masses, which are free if the gauge coupling is counted as an overall scale. After sign changes these are the matrices \eqref{G} with $A,B,C>0$ or a limit of them.
+
+\emph{The two cases named in the theorem.} At a Cremmer--Scherk--Schwarz vacuum the Cartan torus of $\USp(8)$ leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant and the neutral vectors are massless; here all charges are on one line, $q_m=m_m$. If the unbroken gauge group contains a $\U(1)^4$ that acts faithfully on the gravitini, its rank on $\C^8$ is four and its gauge fields are four independent neutral massless vectors. There are only four neutral vectors, the states $m^+m^-$. So the assumption holds. \hfill$\qed$
+
+\section{The sign for plane vectors}
+Let $H(t)=\Str e^{-t\M^2}$.
+\begin{lemma}\label{int} If there is no tachyon and $\Str1=\Str\M^2=\Str\M^4=0$, then
+\[V_1=-\frac1{32\pi^2}\int_0^\infty t^{-3}H(t)\,dt,\]
+and the integral converges absolutely.\end{lemma}
+\begin{proof} For $x\ge0$ let $g(x)=\int_0^\infty t^{-3}(e^{-tx}-1+tx-\frac12t^2x^2e^{-t})\,dt$. The bracket is $O(t^3)$ at $0$ and $O(t)$ at infinity, so $g$ is continuous on $[0,\infty)$. For $x>0$ we have $g'''(x)=-\int_0^\infty e^{-tx}dt=-1/x$, so $g(x)=-\frac12x^2\log x$ plus a polynomial of degree two. In the supertrace the polynomials drop out, and $\int t^{-3}H\,dt=-\frac12\Str\M^4\log\M^2$.\end{proof}
+So $H\ge0$ and $H\not\equiv0$ imply $V_1<0$. If the charges are $\pm q_1,\dots,\pm q_4$, then
+\begin{equation}\label{prod}\sum_S(-1)^{|S|}e^{ik\cdot q_S}=\prod_{j=1}^4|1-e^{ik\cdot q_j}|^2=\prod_{j=1}^4(2-2\cos k\cdot q_j)\ge0 .\end{equation}
+If the scalar product is positive semidefinite, let $k$ be a Gaussian random vector with $\mathbb E\,e^{ik\cdot v}=e^{-t|v|^2}$. Then
+\[H(t)=\mathbb E\prod_{j=1}^4(2-2\cos k\cdot q_j)\ge0,\]
+and $H(t)>0$ if all $q_j\ne0$, because the product is an analytic function that is not identically zero. All gravitini are massive, so all $q_j\neq0$. This proves (iii) for plane vectors, and also for four vectors in any Euclidean space.
+
+\section{The sign for the second type}\label{second}
+For the Gram matrix \eqref{G}, $H(t)=16\,h$ with $a_i$ replaced by $\sqrt t\,a_i$, where
+\begin{equation}\label{h}h=\sum_{n\in\{-1,0,1\}^4}c(n)\,e^{-|n_1q_1+\cdots+n_4q_4|^2},\qquad c(n)=\prod_{n_i\ne0}(-\tfrac12).\end{equation}
+Here $|v|^2$ means $v\cdot v$, also if it is negative.
+\begin{theorem}[computer-assisted]\label{hpos} $h>0$ for all $a_1,\dots,a_4>0$ and all real $A,B$, tachyonic points included.\end{theorem}
+With Lemma~\ref{int} this proves the second case of (iii). A permutation of the charges permutes $A,B,C$, so we assume $a_1\ge a_2\ge a_3\ge a_4$, and $A,B\ge0$, $A+B\le\pi$. We only use that any three charges are plane vectors; this holds for \eqref{G} since $1-x^2-y^2-z^2+2xyz=0$ for $x=-\cos A$, $y=-\cos B$, $z=-\cos C$. We cover four cases:
+\begin{align*}\text{I: }&a_3\ge4;&\text{III: }&a_3\le4,\ a_2\le a_3+a_4+4.5,\ a_1\ge a_2+a_3+a_4+8;\\
+\text{II: }&a_3\le4,\ a_2\ge a_3+a_4+4.5;&\text{IV: }&\text{the compact rest.}\end{align*} Cases I to III are done by hand with two small lemmas from the programs, case IV is done by the programs.
+
+\subsection{Notation and three lemmas}
+Let $w_i=e^{-a_i^2}$, $P_i=1-w_i$, $b=a_4$, and $y_v=v\cdot q_4/b$. Summing over $n_4$ first, we get
+\begin{gather}\label{hF}\frac h{P_4}=1+\sum_{i\le3}F(q_i)-\tfrac12\sum_{i<j\le3,\pm}F(q_i\pm q_j)+\tfrac14\sum_{4\text{ classes}}F(\pm q_1\pm q_2\pm q_3),\\
+F(v)=e^{-|v|^2}\Bigl[\frac{\cosh2by_v-1}{e^{b^2}-1}-1\Bigr],\notag\end{gather}
+where the classes are the signs up to a common sign. Always $F(v)\ge-e^{-|v|^2}$. Let
+\[\Phi_b(x)=e^{-x^2}\,\frac{\cosh2bx-1}{e^{b^2}-1},\qquad F_b(x)=\Phi_b(x)-e^{-x^2}.\]
+If $v$ contains one or two charges, then $|y_v|\le|v|$, so $F(v)\le F_b(|v|)$ and $F(v)\le e^{-(|v|^2-y_v^2)}\Phi_b(|y_v|)$.
+\begin{lemma}\label{L1}$\Phi_b(x)\le2/e$ for all $b>0$ and $x$.\end{lemma}
+\begin{proof} Compare the powers of $b^2$. We need $c_mx^{2m}\le\frac2ee^{x^2}$ with $c_m=4^mm!/(2m)!$. The maximum of $x^{2m}e^{-x^2}$ is $(m/e)^m$. The numbers $d_m=c_m(m/e)^m$ satisfy $d_1=2/e$ and $d_{m+1}/d_m=\frac1e(1+\frac1m)^m\frac{2m+2}{2m+1}$. With $u=\frac1{2m+1}$ the logarithm of this ratio is $m\log\frac{1+u}{1-u}-1+\log(1+u)=-\sum_{k\ge1}\frac{u^{2k}}{2k(2k+1)}<0$.\end{proof}
+\begin{lemma}[computer-assisted]\label{L2} For $0<b\le2$: $F_b(x)\le\frac12$ for all $x\ge0$, and $\Phi_b(x)<0.381$ for $x\ge2.6$.\end{lemma}
+\begin{proof} For $x\ge6$, $\Phi_b(x)\le2x^2e^{-x^2+4x}\le72e^{-12}$. For $x\le6$ the programs prove it. For $b\le0.48$ there is a proof by hand: writing the second difference as an integral,
+$F_b(x)=\frac{b^2}{1-e^{-b^2}}\int_{-1}^1(1-|s|)\,(2y^2-1)e^{-y^2}ds$ with $y=x+sb$. The factor in front is at most $1.12$, and $(2y^2-1)e^{-y^2}$ is at most $2e^{-3/2}<0.4463$ and decreasing for $y^2\ge\frac32$.\end{proof}
+For $b\ge2$ we have $\Phi_b(x)\le\frac12(1+e^{-4bx})e^{-(x-b)^2}/(1-e^{-4})$. So
+\begin{equation}\label{b2}\Phi_b(x)\le0.5096\,e^{-(x-b)^2}\ \ (x\ge0.95),\qquad\Phi_b(x)\le0.34\ \ (0\le x\le0.95).\end{equation}
+For any vector $v$ let $U(v)=\sum_{n_3,n_4}c(n_3)c(n_4)e^{-|v+n_3q_3+n_4q_4|^2}$. With $x=2q_3\cdot v$, $z=2q_4\cdot v$, $X=2q_3\cdot q_4$,
+\begin{gather}\label{U}U(v)=e^{-|v|^2}\bigl[1-w_3\cosh x-w_4\cosh z+w_3w_4(\cosh X\cosh x\cosh z-\sinh X\sinh x\sinh z)\bigr],\\[-2pt]
+\label{hU}h=U(0)-U(q_1)-U(q_2)+\tfrac12U(q_1+q_2)+\tfrac12U(q_1-q_2).\end{gather}
+\begin{lemma}\label{L3} If $|q_3\cdot v|\le a_3|v|$ and $|q_4\cdot v|\le a_4|v|$, then $U(0)+\frac12U(v)\ge(1-\frac2e-\frac1{e^2})P_3P_4>0.1288\,P_3P_4$.\end{lemma}
+\begin{proof} Let $w=\frac12e^{-|v|^2}\le\frac12$, $s=1+w$, $c=\cosh x$, $c'=\cosh z$, $\xi=w(c-1)$, $\eta=w(c'-1)$. The left side is $s-w_3(s+\xi)-w_4(s+\eta)+w_3w_4\Delta$ with $\Delta=\cosh X\,(1+wcc')-w\sinh X\sinh x\sinh z\ge\sqrt D$, $D=(1+wcc')^2-w^2(c^2-1)(c'^2-1)\ge1$. One checks
+\[s^2D-(s+\xi)^2(s+\eta)^2=\xi\eta\bigl[\tfrac2w-6w-4w^2-2s(\xi+\eta)-\xi\eta\bigr]\ge-\xi\eta\bigl[2s(\xi+\eta)+\xi\eta\bigr],\]
+since $\frac2w\ge4\ge6w+4w^2$. Hence $s\sqrt D\ge(s+\xi)(s+\eta)-\xi\eta\frac{2s(\xi+\eta)+\xi\eta}{(s+\xi)(s+\eta)+s}\ge(s+\xi)(s+\eta)-2\xi\eta$. By Lemma~\ref{L1} $w_3\xi=P_3k_3$ with $k_3\le\frac12\Phi_{a_3}(|v|)\le\frac1e$, and in the same way $w_4\eta=P_4k_4$. So the left side is at least
+\[\tfrac1s\bigl[(s-w_3(s+\xi))(s-w_4(s+\eta))-2w_3w_4\xi\eta\bigr]=P_3P_4\bigl[s-k_3-k_4-k_3k_4/s\bigr],\]
+which increases with $s\ge1$ and decreases with $k_3,k_4\le\frac1e$.\end{proof}
+
+\subsection{Case I: $a_3\ge4$}
+In \eqref{hF} the single charges cost at most $3e^{-16}$. Two of the four classes $e,e'$ satisfy $v_e\mp v_{e'}=\pm2q_j$ for some $j$, so $|v_e|^2+|v_{e'}|^2\ge2a_j^2\ge32$. So at most one class has $|v_e|<4$, and the others cost at most $e^{-16}$ together. For a pair $i<j\le3$, $|q_i+q_j|^2+|q_i-q_j|^2=2a_i^2+2a_j^2\ge4M^2$ with $M=\max(4,b)$. The longer vector has length $x'\ge\sqrt2M$ and $F\le0.0328$: for $b\ge2$ use \eqref{b2} and $x'-b\ge(1-\frac1{\sqrt2})x'>1.6568$; for $b\le2$, $\Phi_b(x')\le2x'^2e^{-x'^2+4x'}<0.006$. The shorter one has $F\le0.5096$ by Lemma~\ref{L2} and \eqref{b2}. So a pair contributes at most $\sigma=0.5424$ to the sum over the six vectors $q_i\pm q_j$, and half of this sum is at most $0.8136$.
+
+(1) If no class has $|v|<4$, or if this class has $F(v)\ge0$ or $|v|\ge0.6$, then $h/P_4\ge1-0.8136-\frac14e^{-0.36}-4e^{-16}>0.01$.
+
+(2) Otherwise choose the signs of the charges such that $v=q_1+q_2+q_3$, $|v|<0.6$, $F(v)<0$. Since $\frac14F(v)\ge-\frac14$, it is enough that the sum over the six vectors is at most $1.4999$. Suppose that it is larger. Then each pair contributes at least $1.4999-2\sigma=0.4151$, so for each $k$ there is a vector $u_k\in\{q_i+q_j,q_i-q_j\}$, $\{i,j,k\}=\{1,2,3\}$, with $F(u_k)\ge0.382$.
+
+\emph{Let $b\le2$.} By Lemma~\ref{L2}, $|u_k|<2.6$. But $|q_i+q_j|=|v-q_k|\ge3.4$, so all $u_k$ are differences, and $3q_1=v+(q_1-q_2)+(q_1-q_3)$ gives $12\le0.6+5.2$, a contradiction.
+
+\emph{Let $b\ge2$.} Put $Y_k=u_k\cdot q_4/b$. By \eqref{b2}, $(|Y_k|-b)^2+(|u_k|^2-Y_k^2)\le\log\frac{0.5096}{0.382}<0.291$. So $\bigl||Y_k|-b\bigr|\le0.54$ and $|u_k|\le b+0.6$.
+
+(a) Suppose that all $u_k=q_i+q_j=v-q_k$. Let $y=v\cdot q_4/b$ and $y_k=q_k\cdot q_4/b$. Then $Y_k=y-y_k$ and $\sum Y_k=2y$. If the $Y_k$ have the same sign, then $|y|\ge\frac32(b-0.54)$, while $F(v)<0$ means $\cosh2by<e^{b^2}$, so $|y|<\frac b2+\frac{\log2}{2b}$. Together $b<1.12$, a contradiction. If the signs are different, let $Y_k$ be the one whose sign differs from the two others. Then $|y_k|=\frac12\sum|Y_j|\le a_k$. Since $\sum_j|u_j|^2=|v|^2+\sum_ja_j^2$ and the two other charges have length at least $b$,
+\[\sum_j(|u_j|^2-Y_j^2)\ge2b^2+\tfrac14\bigl(\sum|Y_j|\bigr)^2-\sum Y_j^2\ge1.25b^2-0.81b-0.875\ge2.5,\]
+but it is at most $3\cdot0.291$, a contradiction.
+
+(b) Suppose that one $u_k$ is a difference, say $u_3=q_1-q_2$. Then $|q_1+q_2|^2\ge4M^2-(M+0.6)^2$ and $a_3\ge|q_1+q_2|-0.6\ge1.48M$. The vector $q_1-q_3=\frac12(v+q_1-q_2)-\frac32q_3$ has length at least $1.72M-0.6>M+0.6$, so it is not $u_2$. In the same way $q_2-q_3$ is not $u_1$. So $u_1=q_2+q_3$, $u_2=q_1+q_3$ and $Y_3=Y_2-Y_1$. If $Y_1,Y_2$ have the same sign, then $|Y_3|\le1.08<b-0.54$; if not, $|Y_3|\ge2b-1.08>b+0.54$. Both are impossible. This finishes case I.
+
+\subsection{Case II: $a_3\le4$, $a_2\ge a_3+a_4+4.5$}
+Apply Lemma~\ref{L3} to the shorter of the vectors $q_1\pm q_2$; it contains two charges, so the hypothesis holds. In \eqref{hU} we have to bound $U(q_1)$, $U(q_2)$ and $-\frac12U(v)$ for the longer vector $v$.
+
+For $i=1,2$, $U(q_i)$ is a double second difference of a Gaussian in a plane, at points of distance at least $4.5$ from the origin. A fourth derivative $\partial_u^2\partial_{u'}^2e^{-r^2}$ along unit vectors is at most $(16r^4+48r^2+12)e^{-r^2}$. With $a^2/(1-e^{-a^2})\le16.01$ for $a\le4$,
+\[|U(q_i)|\le\tfrac14(16.01)^2(16r^4+48r^2+12)e^{-r^2}\big|_{r=4.5}\,P_3P_4<8\cdot10^{-4}P_3P_4.\]
+For the longer vector write $U(v)=e^{-|v|^2}\{(1-w_3\cosh x)(1-w_4\cosh z)+w_3w_4[(\cosh X-1)\cosh x\cosh z-\sinh X\sinh x\sinh z]\}$. The negative terms are at most $P_3w_4(\cosh z-1)+P_4w_3(\cosh x-1)+w_3w_4|\sinh X\sinh x\sinh z|$. With $\cosh u-1\le\frac{u^2}2e^{|u|}$, $|\sinh u|\le|u|e^{|u|}$, $e^{a^2}-1\ge a^2$ and $2a_3a_4\le a_3^2+a_4^2$,
+\[-U(v)\le P_3P_4\,(4+2100)|v|^2e^{-|v|(|v|-2a_3-2a_4)} .\]
+Here $|v|^2\ge a_1^2+a_2^2\ge2a_2^2$. With $\sigma=a_3+a_4\le8$ the exponent is at least $2(\sigma+4.5)(4.5-(\sqrt2-1)\sigma)$, which is concave in $\sigma$ and at least $29.6$, and the bound decreases with $|v|$. So the right side is below $10^{-6}P_3P_4$. Altogether $h/(P_3P_4)\ge0.1288-0.0016-10^{-6}>0$.
+
+\subsection{Case III: one large mass}
+Let $a_3\le4$, $a_2\le a_3+a_4+4.5$ and $a_1\ge a_2+a_3+a_4+8$. Then $h=h_{234}-Z$, where $h_{234}$ is the sum \eqref{h} with $n_1=0$ and $Z=\sum_{n_2,n_3,n_4}c(n_2)c(n_3)c(n_4)e^{-|q_1+n_2q_2+n_3q_3+n_4q_4|^2}$. The programs prove $h_{234}\ge10^{-3}P_2P_3P_4$ on this set (three charges). It remains to show $Z<10^{-3}P_2P_3P_4$.
+
+If $a_2,a_3,a_4\ge\frac12$: the terms of $Z$ with three of the $n_i$ different from zero are negative and we drop them. The others contain at most three charges, their vectors have length at least $8$, and their positive coefficients add up to $4$. So $Z\le4e^{-64}$, while $P_2P_3P_4>0.01$.
+
+If $a_i<\frac12$ for $i$ in a set $S$, which is $\{4\}$, $\{3,4\}$ or $\{2,3,4\}$: $Z$ is an entire function of the $a_i$, $i\in S$, even in each of them and zero if one of them is zero. By the maximum principle for $Z/\prod_Sa_i^2$ on the polydisc $|a_i|\le\frac12$, $|Z|\le\prod_S4a_i^2\cdot8e^{-R}$, where $R$ is the minimum of the real part of the exponents for $|a_i|=\frac12$, $i\in S$. For $S=\{4\}$ let $d=a_1-a_2-a_3\ge8$; the vector $q_1+n_2q_2+n_3q_3$ has length at least $d$ and its scalar product with $q_4/a_4$ is at most $a_1+a_2+a_3\le d+26$, so $R\ge d^2-d-26.25\ge29.75$. For $S=\{3,4\}$, $R\ge|v|^2-2|v|-1\ge47$ with $|v|=|q_1+n_2q_2|\ge8$. For $S=\{2,3,4\}$, $R\ge a_1^2-3a_1-2.25\ge37.75$. Since $4a_i^2\le4.6P_i$ for $a_i\le\frac12$ and $P_i\ge0.22$ for $a_i\ge\frac12$, $|Z|<10^{-8}P_2P_3P_4$.
+
+\subsection{Case IV: the compact part}\label{compact}
+It remains to prove $h>0$ on the set
+\begin{equation}\label{set}\begin{gathered}a_1\ge a_2\ge a_3\ge a_4>0,\quad a_3\le4,\quad a_2\le a_3+a_4+4.5,\quad a_1\le a_2+a_3+a_4+8,\\ A,B\ge0,\quad A+B\le\pi .\end{gathered}\end{equation}
+This is done by two programs that share no code. Both divide the set into boxes and prove a positive lower bound of $h$, divided by $a_i^2$ for the small $a_i$, on every box. These quotients extend continuously to $a_i=0$; at $a=0$, $A=B=C$, the limit of $h/(a_1a_2a_3a_4)^2$ is $\frac{15}4$. So small masses need no other argument.
+
+\emph{First program.} Interval arithmetic in double precision, every operation rounded outwards. On each box the second-order Taylor form with interval second derivatives is used, for one of four closed forms of $h$, $h/a_4^2$, $h/(a_3a_4)^2$, $h/(a_1a_2a_3a_4)^2$. In the first form the terms $e^{-m}$ of states with four charges are replaced by a smaller function, which is $7.389\,e^{-2}e^{-m}$ for $m\ge-2$ and stays bounded for $m<-2$; this only lowers the bound. The certificate assumes IEEE arithmetic and that $\exp$, $\sin$ and $\cos$ of the C library have errors below $10^{-15}$ (relative for $\exp$, absolute for $\sin$, $\cos$). The hyperbolic functions and the series are used with a relative error of $3\cdot10^{-14}$ for arguments up to $10^4$ of $\cosh\sqrt u$ and similar functions, and $(1-e^{-t})/t$ and its derivatives with $10^{-13}$. These two bounds were checked by measurement, not derived, so they are assumptions of the certificate too.
+
+\emph{Second program.} Ball arithmetic with the library Arb \cite{Arb}. At the centre of a box the plain sum \eqref{h}, its gradient and its second derivatives are computed with enough digits. The Taylor terms of order three and higher are bounded by coefficient majorants, where the division by $a_i^2$ is done with $f(0)-\frac12(f(a)+f(-a))=-\frac{a^2}2\int_{-1}^1(1-|s|)f''(sa)\,ds$. The majorants are computed in double precision with sums and products of non-negative numbers and are enlarged at the end; where signed numbers enter, they carry a bound of their rounding error. In an accepted box all exponentials, sines and cosines come from Arb, so apart from IEEE arithmetic, the compiler and Arb itself nothing is assumed.
+
+Both programs also prove Lemma~\ref{L2} and the bound for three charges, and both have a control: with the cosines in \eqref{G} multiplied by $1.25$ the inequality is false on a part of the set \eqref{set}, for example at $a=(3.6,2.7,2,0.4)$, $A=2.1994$, $B=0.3142$, where the sum is about $-1.0$, and both programs report a failure at a point of the set. The first program needed \FirstRun, the second \SecondRun. This completes the proof of Theorem~\ref{hpos} and of Theorem~\ref{main}. \hfill$\qed$
+
+\section{Complements}
+\subsection{The supertrace of $\M^8$}
+From \eqref{prod}, $H(t)=16t^4\,\mathbb E[X_1^2X_2^2X_3^2X_4^2]+O(t^5)$ for Gaussian variables with covariances $q_i\cdot q_j$, and as an identity of polynomials this holds for every Gram matrix. So $\Str\M^8=384\,\mathbb E[X_1^2X_2^2X_3^2X_4^2]$, the sum over the $105$ pairings.
+\begin{proposition} For the Gram matrix \eqref{G}, with $e=\cos^2A+\cos^2B+\cos^2C$ and $p$ the sum of the products of two of these squares,
+\[\Str\M^8=384\,(a_1a_2a_3a_4)^2\,(-15+20e+4e^2+8p)\ \ge\ 1440\,(a_1a_2a_3a_4)^2,\]
+also if there are tachyons.\end{proposition}
+\begin{proof} With $x,y,z$ for the three off-diagonal entries of $\rho$ the pairings give $1+4e+32xyz+4(x^4+y^4+z^4)+16(x^2y^2+y^2z^2+z^2x^2)$. Insert $2xyz=e-1$ and $x^4+y^4+z^4=e^2-2p$. Moreover $e=\frac12(3+\cos2A+\cos2B+\cos2C)\ge\frac34$, because $|1+e^{2iA}+e^{-2iB}|^2\ge0$. The product of the three squares is $\frac14(1-e)^2$, so $p^2\ge\frac34e(1-e)^2$. For $\frac34\le e\le1$ the bracket is therefore at least $-15+20e+4e^2+4(1-e)\sqrt{3e}$, which increases with $e$ and is $\frac{15}4$ at $e=\frac34$; for $e\ge1$ it is at least $9$. Equality holds for $A=B=C$.\end{proof}
+\begin{remark} Formula (4.7) of \cite{DZ} for $\Str\M^8$ is right if a single $\U(1)$ contributes. For several $\U(1)$ factors there are mixed terms, which are contained in the formula above. The conclusions of that paper do not change.\end{remark}
+
+\subsection{A vacuum with $\SO(3)\times\SO(3)$ symmetry}\label{so3}
+The vacuum of the $[\SO(3,1)\times\SO(1,3)]\ltimes T^{16}$ gauging in \cite[Table 5]{CDIZ} has only a torus of rank two. With $y=e^{-t/6}$ and the masses of that table,
+\begin{align*}H&=25-80y^3+64y^6+30y^8-48y^{11}+9y^{16}=(1-y)^4P(y),\\
+P&=25+100y+250y^2+420y^3+555y^4+600y^5+564y^6\\&\qquad+456y^7+315y^8+180y^9+90y^{10}+36y^{11}+9y^{12}.\end{align*}
+All coefficients of $P$ are positive, so $V_1<0$ at this vacuum.
+
+\subsection{Supertraces and absence of tachyons are not enough}
+Take four charges with $q_1^2=8$, $q_2^2=7$, $q_3^2=q_4^2=1$ and $2q_1\!\cdot q_2=6$, $2q_1\!\cdot q_3=5$, $2q_1\!\cdot q_4=-5$, $2q_2\!\cdot q_3=5$, $2q_2\!\cdot q_4=4$, $q_3\!\cdot q_4=0$, in an indefinite scalar product. All $256$ squared masses are integers $\ge0$, $\Str\M^2=\Str\M^4=\Str\M^6=0$, $\Str\M^8=76512>0$, and nevertheless $64\pi^2V_1=+16.86\ldots>0$; the sign follows from a comparison of two integers. We do not know a gauging with this spectrum. By (ii) there is none with a torus as in Theorem~\ref{main}, since here the triples of charges are not Euclidean. So the general proof that is asked for in \cite{DZ} has to use the constraints of the gauging. In our proof they enter through \eqref{X}: it removes the three-body terms and makes the triples of charges Euclidean.
+
+\section{Programs}\label{prog}
+The programs are in the folder \texttt{programs} of the repository \url{https://github.com/arhancanli/quantavane-n8-vacuum-energy}.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{first.cpp}, \texttt{second.cpp}: the interval computations for Theorem~\ref{hpos} and Lemma~\ref{L2}. The proof depends on them. \texttt{run\_job.py} and \texttt{combine.py} run all parts and print one last line that is the logical AND of all parts of both programs.
+\item \texttt{identities\_forms.py}, \texttt{identities\_matrices.py}: the tensor identities of Theorem~\ref{two} at random tensors, in integers and modulo a prime. The proof does not depend on them.
+\item \texttt{vacuum\_so62.py}: at a vacuum of the $\SO(6,2)$ gauging the constraints hold and the $256$ eigenvalues of \eqref{T4} are the known masses, in integers. \texttt{torus\_formulas.py}: the formulas of Section~\ref{torus} for random data. \texttt{examples.py}: the numbers of the section on complements.
+\end{itemize}
+
+\subsection*{Acknowledgement}
+Artificial intelligence was used for assistance. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{ABVM} M.~Aparici, I.~Basile, B.~Valeixo Bento, M.~Montero, Scale-separated AdS vacua on Riemann-flat manifolds, arXiv:2610.27058.
+\bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, JHEP 09 (2013) 040, arXiv:1307.4389.
+\bibitem{CSS} E.~Cremmer, J.~Scherk, J.~H.~Schwarz, Spontaneously broken $N=8$ supergravity, Phys.\ Lett.\ B 84 (1979) 83--86.
+\bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70--95, arXiv:1112.3345.
+\bibitem{DZ} G.~Dall'Agata, F.~Zwirner, Quantum corrections to broken $N=8$ supergravity, JHEP 09 (2012) 078, arXiv:1205.4711.
+\bibitem{dWST} B.~de Wit, H.~Samtleben, M.~Trigiante, The maximal $D=4$ supergravities, JHEP 06 (2007) 049, arXiv:0705.2101.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
+\bibitem{LST} A.~Le~Diffon, H.~Samtleben, M.~Trigiante, $N=8$ supergravity with local scaling symmetry, JHEP 04 (2011) 079, arXiv:1103.2785.
+\end{thebibliography}
+\end{document}

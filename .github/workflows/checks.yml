@@ -1,0 +1,33 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy
+      - name: Tensor identities, whole matrices modulo a prime
+        run: ./run_and_check.sh python3 identities_matrices.py
+      - name: Tensor identities, integers, other code
+        run: ./run_and_check.sh python3 identities_forms.py
+      - name: A vacuum of the SO(6,2) gauging
+        run: ./run_and_check.sh python3 vacuum_so62.py
+      - name: Vacua with a torus of rank four
+        run: ./run_and_check.sh python3 torus_formulas.py
+      - name: Complements and constants
+        run: ./run_and_check.sh python3 examples.py
