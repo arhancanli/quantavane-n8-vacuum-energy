@@ -16,6 +16,7 @@ Part 3 is proved by hand for plane vectors. In the second case it is **computer-
 - Catino, Dall'Agata, Inverso and Zwirner ([arXiv:1307.4389](https://arxiv.org/abs/1307.4389)) found the six-parameter family of vacua of the SO*(8) gauging, its limits, and a vacuum with SO(3)×SO(3) symmetry, and checked the sign numerically.
 - The vacua of Cremmer, Scherk and Schwarz are from 1979.
 - For M-theory on flat manifolds Aparici, Basile, Valeixo Bento and Montero ([arXiv:2610.27058](https://arxiv.org/abs/2610.27058)) proved in October 2026 that the one-loop energy is never positive. For flat compactifications the result on the sign is theirs.
+- Bedroya, Patino and Steinhardt ([arXiv:2612.35612](https://arxiv.org/abs/2612.35612), [arXiv:2612.35638](https://arxiv.org/abs/2612.35638)) derived in December 2026 bounds on the slope and curvature of Scherk-Schwarz potentials on a circle from thermodynamics. The sign at the vacua considered here does not follow from them.
 - Added here: the two-body theorem and with it Str M⁶ = 0 without these assumptions, the classification in part 2, and the proof of the sign in part 3.
 
 The paper also has a formula for Str M⁸ on the second family with a lower bound, an exact treatment of the vacuum with SO(3)×SO(3) symmetry, and an example of a spectrum of charges with no tachyon, vanishing supertraces and *positive* energy. So the constraints of the gauging are needed for the sign. We do not know a gauging with that spectrum.
@@ -38,10 +39,10 @@ The paper also has a formula for Str M⁸ on the second family with a lower boun
 | `torus_formulas.py` | the formulas in the proof of part 2 for random data | no |
 | `examples.py` | the numbers in the last section and the constants in the proof by hand | no |
 
-How to run them is described in `programs/README.txt`. The workflow *Checks* runs the short programs, the workflow *Interval computations* runs both long programs in 16 jobs.
+How to run them is described in `programs/README.txt`. The workflow *Checks* runs the short programs, the workflow *Interval computations* runs both long programs in 16 jobs, about five core hours together. The complete run of 23 December 2026 certified all parts of both programs, with 19 876 525 and 20 577 758 boxes (three-charge case included).
 
 ## Status
-Not peer reviewed. The proofs have not been formalized in a proof assistant. Artificial intelligence was used for assistance. The author takes responsibility for the content.
+Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
 
 ## Licence
 Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
