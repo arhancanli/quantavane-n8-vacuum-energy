@@ -1,4 +1,4 @@
-Programs for "The sign of the one-loop vacuum energy in gauged maximal supergravity, and a family of flat vacua" (Arhan Canli, Quantavane), version 2.0
+Programs for "The sign of the one-loop vacuum energy in gauged maximal supergravity, and a family of flat vacua" (Arhan Canli, Quantavane), version 2.1
 https://github.com/arhancanli/quantavane-n8-vacuum-energy
 
 SHORT PROGRAMS. Python 3.9 or newer with numpy; second_sl8.py needs scipy too. A few seconds each. The last line is RESULT ALL CHECKS PASSED or RESULT FAILED; exit code 1 on failure.

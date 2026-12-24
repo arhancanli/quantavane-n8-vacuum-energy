@@ -13,12 +13,12 @@
 \newcommand{\SecondRun}{$20\,577\,758$}
 \title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity,\\and a family of flat vacua}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.0, December 2026}
+\date{Preprint, version 2.1, 24 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-At a classical Minkowski vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken, the one-loop vacuum energy is finite. In all examples it was found to be negative, in general by numerical evaluation. We prove four statements about such vacua. (i) For every gauging with an action the mass-squared operator on the $2^8$ states is at most a two-body operator. Hence the supertraces of $\M^2$, $\M^4$ and $\M^6$ vanish at every such vacuum; for $\M^6$ this was known under two assumptions, an unbroken $\U(1)$ and masses given by charges. (ii) If a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant, then its four neutral vectors are massless, the masses are lengths of sums of charge vectors, any three charges lie in a Euclidean plane, and the matrix of scalar products is one of two explicit types: four vectors in a plane, or the type of the moduli space of the $\SO^*(8)$ gauging. A single unbroken $\U(1)$ is enough if its charges on the gravitini satisfy a short list of inequalities. This answers, for such charges, one part of a question of Dall'Agata and Zwirner. (iii) If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors, which include all Cremmer--Scherk--Schwarz vacua, the proof of (iii) is by hand. For the second type it is computer-assisted: a compact part of the parameter space is covered by interval arithmetic, with two independent programs. (iv) We give a family of vacua with a coupling parameter $y\ge0$ and moduli, without tachyons, at which no torus of rank four leaves the shifts invariant. A direct proof shows that the one-loop vacuum energy of the four-dimensional theory is strictly negative on the whole family. Its point $y=0$ is known: it is the reduction on a circle of a five-dimensional vacuum of Dall'Agata, Inverso and Partipilo. For $y>0$ we have not found the family in the literature. We also show that vanishing supertraces and the absence of tachyons alone do not fix the sign. The sign at vacua with other unbroken symmetry remains open. The paper has not been peer reviewed.
+At a classical Minkowski vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken, the one-loop vacuum energy is finite. In all examples it was found to be negative, in general by numerical evaluation. We prove four statements about such vacua. (i) For every gauging with an action the mass-squared operator on the $2^8$ states is at most a two-body operator. Hence the supertraces of $\M^2$, $\M^4$ and $\M^6$ vanish at every such vacuum; for $\M^6$ this was known under two assumptions, an unbroken $\U(1)$ and masses given by charges. (ii) If a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant, then its four neutral vectors are massless, the masses are lengths of sums of charge vectors, any three charges lie in a Euclidean plane, and the matrix of scalar products is one of two explicit types: four vectors in a plane, or the type of the moduli space of the $\SO^*(8)$ gauging. A single unbroken $\U(1)$ is enough if its charges on the gravitini satisfy a short list of inequalities. This answers, for such charges, one part of a question of Dall'Agata and Zwirner. (iii) If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors, which include all Cremmer--Scherk--Schwarz vacua, the sign in (iii) follows from a known theorem of Micchelli (1986) on conditionally positive definite functions; we also give the short argument. For the second type the proof is computer-assisted: a compact part of the parameter space is covered by interval arithmetic, with two independent programs. (iv) We give a family of vacua with a coupling parameter $y\ge0$ and moduli, without tachyons, at which no torus of rank four leaves the shifts invariant. A direct proof shows that the one-loop vacuum energy of the four-dimensional theory is strictly negative on the whole family. Its point $y=0$ is known: it is the reduction on a circle of a five-dimensional vacuum of Dall'Agata, Inverso and Partipilo. For $y>0$ we have not found the family in the literature. We also show that vanishing supertraces and the absence of tachyons alone do not fix the sign. The sign at vacua with other unbroken symmetry remains open. The paper has not been peer reviewed.
 \end{abstract}
 
 \section{The question and the result}
@@ -31,7 +31,7 @@ where $J$ is the spin. Dall'Agata and Zwirner \cite{DZ} proved that $\Str\M^2=\S
 \item[(i)] The mass-squared operator on the $2^8$ states is at most a two-body operator. Hence $\Str\M^2=\Str\M^4=\Str\M^6=0$.
 \item[(ii)] Suppose that a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant, as at all Cremmer--Scherk--Schwarz vacua and at every vacuum with an unbroken $\U(1)^4$ that acts faithfully on the gravitini. Then its four neutral vectors are massless, the squared masses are the squares of sums of charge vectors, any three charges lie in a Euclidean plane, and the Gram matrix is that of four plane vectors or that of the $\SO^*(8)$ moduli space.
 \item[(ii$'$)] The assumption of (ii) holds if the fermion shifts are invariant under a $\U(1)$ in $\SU(8)$, for example an unbroken $\U(1)$ of the gauge group, with charges $\pm w_1,\dots,\pm w_4$ of the gravitini such that all $w_m$ are non-zero, their absolute values are different, no sum $\pm w_1\pm w_2\pm w_3\pm w_4$ vanishes, and at most one relation $2w_m=\pm w_n\pm w_q$ with three different $m,n,q$ holds.
-\item[(iii)] If in addition to (ii) or (ii$'$) there is no tachyon, the one-loop vacuum energy is strictly negative. The proof is by hand for plane vectors; it is computer-assisted (interval arithmetic) in the second case.
+\item[(iii)] If in addition to (ii) or (ii$'$) there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors the sign follows from a known theorem of Micchelli \cite{Mic}, and a short proof by hand is in Section~\ref{plane}; in the second case the proof is computer-assisted (interval arithmetic).
 \end{enumerate}
 \end{theorem}
 
@@ -40,7 +40,9 @@ Part (iv) of the abstract is Theorem~\ref{fam} in Section~\ref{family}. The prec
 with $A+B+C=\pi$ and with the gravitino masses $a_i$. For $A,B,C>0$ this matrix has a negative eigenvalue: only the triples of charges are Euclidean, and states with four charges can be tachyonic. Statement (iii) says that wherever they are not, the sign is still negative.
 
 \subsection{What was known and what is new}
-The charge formula for the masses, the family of vacua of the $\SO^*(8)=\SO(6,2)$ gauging with its masses, the vanishing of $\Str\M^6$ under the two assumptions, and the numerical evidence for the sign are due to \cite{DZ,CDIZ}. What we add to these papers is the two-body theorem and with it $\Str\M^6=0$ without these assumptions; the classification in (ii) and its extension (ii$'$); and the proof of the sign in (iii).
+The charge formula for the masses, the family of vacua of the $\SO^*(8)=\SO(6,2)$ gauging with its masses, the vanishing of $\Str\M^6$ under the two assumptions, and the numerical evidence for the sign are due to \cite{DZ,CDIZ}. What we add to these papers is the two-body theorem and with it $\Str\M^6=0$ without these assumptions; the classification in (ii) and its extension (ii$'$); and the proof of the sign in (iii) for the second type.
+
+For plane vectors, and so for all Cremmer--Scherk--Schwarz vacua, the sign follows from a theorem of Micchelli \cite{Mic} of 1986 on conditionally positive definite functions, a subject of approximation theory. There we add only that this theorem applies to the supertrace. The details are at the end of Section~\ref{plane}.
 
 The question behind (ii$'$) is asked in \cite{DZ}. In their Section~4 Dall'Agata and Zwirner assume that there is an unbroken $\U(1)$ under which the gravitini are charged and that the masses are given by the charges. They show that then there are always four unbroken $\U(1)$ factors and the charges come in pairs of opposite sign. In Section~5 they ask whether there are counterexamples, or whether the two assumptions can be proven on general grounds. Part (ii$'$) says that for general charges the second assumption follows from the first. For special charges it does not. A first vacuum whose masses do not follow the formula was found by Catino, Dall'Agata, Inverso and Zwirner \cite[Section 5]{CDIZ}; on its moduli space the gravitino charges are equal in pairs, and there are tachyons away from one point. The family of Section~\ref{family} is an example without tachyons.
 
@@ -59,8 +61,10 @@ Bedroya, Patino and Steinhardt \cite{BPS1,BPS2} showed in December 2026 that, un
 \item Anything about gaugings without an action, about higher loops, or about massive string or Kaluza--Klein states. The energies in this paper are those of the four-dimensional theory.
 \end{itemize}
 
-\subsection{Changes from version 1.0}
-In version 1.0 part (ii) assumed that the four neutral vectors are massless. This is now proved (Proposition~\ref{neutral}). Part (ii$'$), that is Section~\ref{one}, and the family of Section~\ref{family} are new. The other proofs and the interval computations are unchanged.
+\subsection{Changes from earlier versions}
+\emph{Version 2.1 (24 December 2026).} Micchelli's theorem \cite{Mic} is credited: versions 1.0 and 2.0 presented the sign for plane vectors as new, because we did not know it. The theorems, their numbers, the proofs and the programs are unchanged.
+
+\emph{Version 2.0.} In version 1.0 part (ii) assumed that the four neutral vectors are massless. This is now proved (Proposition~\ref{neutral}). Part (ii$'$), that is Section~\ref{one}, and the family of Section~\ref{family} were added. The other proofs and the interval computations did not change.
 
 \section{The mass-squared operator is a two-body operator}
 \subsection{States and operators}\label{fock}
@@ -228,7 +232,7 @@ For a torus of higher rank the $w_m$ are vectors, and (ii$'$) can be applied to 
 \end{itemize}
 The conditions exclude more than it may seem. A $\U(1)$ that rotates the four planes of $\R^8$ with speeds $v_1,\dots,v_4$ in the $\mathrm{SL}(8)$ frame has $w=\frac12(v_1\pm v_2\pm v_3\pm v_4)$ with an even number of minus signs, and $w_1+w_2+w_3+w_4=2v_1$. So a $\U(1)$ that leaves a plane fixed is always excluded, and nothing follows for gauge groups such as $\SO(5,3)$ and $\SO(7,1)$, whose compact tori have rank three.
 
-\section{The sign for plane vectors}
+\section{The sign for plane vectors}\label{plane}
 Let $H(t)=\Str e^{-t\M^2}$.
 \begin{lemma}\label{int} If there is no tachyon and $\Str1=\Str\M^2=\Str\M^4=0$, then
 \[V_1=-\frac1{32\pi^2}\int_0^\infty t^{-3}H(t)\,dt,\]
@@ -239,6 +243,10 @@ So $H\ge0$ and $H\not\equiv0$ imply $V_1<0$. If the charges are $\pm q_1,\dots,\
 If the scalar product is positive semidefinite, let $k$ be a Gaussian random vector with $\mathbb E\,e^{ik\cdot v}=e^{-t|v|^2}$. Then
 \[H(t)=\mathbb E\prod_{j=1}^4(2-2\cos k\cdot q_j)\ge0,\]
 and $H(t)>0$ if all $q_j\ne0$, because the product is an analytic function that is not identically zero. All gravitini are massive, so all $q_j\neq0$. This proves (iii) for plane vectors, and also for four vectors in any Euclidean space.
+
+\emph{This is a known theorem.} Let $F$ be continuous on $[0,\infty)$ and let $(-1)^kF^{(k)}$ be completely monotonic on $(0,\infty)$. Micchelli \cite[Theorem~2.1]{Mic} proved in 1986 that then $\sum_{i,j}c_ic_jF(|x_i-x_j|^2)\ge0$ for all points $x_i$ of any Euclidean space and all real $c_i$ such that $\sum_ic_ip(x_i)=0$ for every polynomial $p$ of degree less than $k$. For $F(x)=-x^2\log x$ and $k=3$ the hypothesis holds, since $-F'''(x)=2/x$. Take the sixteen points $x_A=\sum_{j\in A}q_j$ with $A\subset\{1,2,3,4\}$ and the coefficients $c_A=(-1)^{|A|}$. They annihilate all polynomials of degree at most three, and for every function $f$
+\[\sum_{A,B}c_Ac_B\,f(x_A-x_B)=\sum_S(-1)^{|S|}f(q_S),\]
+where $S$ runs over the $2^8$ states as in \eqref{prod}. So his theorem says that $-\Str\M^4\log\M^2\ge0$, that is $V_1\le0$. His formula on p.~21, for $k=3$, is Lemma~\ref{int} for such charges; with it the sign is strict, as above. Micchelli does not speak of supergravity. For points in the plane, the case of part (iii), $-r^4\log r$ is up to a positive factor the kernel of the thin plate splines of order three. He refers for these splines to papers of Duchon and Meinguet from the 1970s, which we have not read; so in the plane the inequality may be older than 1986. What we add for plane vectors is only that his theorem applies to the supertrace. For $A,B,C>0$ in \eqref{G} the four charges do not lie in a Euclidean space, and the theorem does not apply.
 
 \section{The sign for the second type}\label{second}
 For the Gram matrix \eqref{G}, $H(t)=16\,h$ with $a_i$ replaced by $\sqrt t\,a_i$, where
@@ -453,6 +461,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
 \bibitem{LST} A.~Le~Diffon, H.~Samtleben, M.~Trigiante, $N=8$ supergravity with local scaling symmetry, JHEP 04 (2011) 079, arXiv:1103.2785.
 \bibitem{MS} E.~Malek, H.~Samtleben, Ten-dimensional origin of Minkowski vacua in $N=8$ supergravity, Phys.\ Lett.\ B 776 (2018) 64--71, arXiv:1710.02163.
+\bibitem{Mic} C.~A.~Micchelli, Interpolation of scattered data: distance matrices and conditionally positive definite functions, Constr.\ Approx.\ 2 (1986) 11--22.
 \bibitem{Zw} F.~Zwirner, Supergravity breaking on Bieberbach manifolds, PoS CORFU2025 (2026) 286.
 \end{thebibliography}
 \end{document}
