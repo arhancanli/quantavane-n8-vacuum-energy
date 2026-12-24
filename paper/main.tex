@@ -13,7 +13,7 @@
 \newcommand{\SecondRun}{$20\,577\,758$}
 \title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity,\\and a family of flat vacua}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 3.0, 24 December 2026}
+\date{Preprint, version 3.1, 24 December 2026}
 \begin{document}
 \maketitle
 
@@ -22,7 +22,7 @@ At a classical Minkowski vacuum of gauged maximal supergravity in four dimension
 \end{abstract}
 
 \section{The question and the result}
-Maximal supergravity in four dimensions can be gauged in many ways. Some gaugings have classical vacua with zero cosmological constant and all eight supersymmetries broken. The oldest examples come from the reduction of Cremmer, Scherk and Schwarz \cite{CSS}; others were found by Dall'Agata and Inverso \cite{DI} and by Catino, Dall'Agata, Inverso and Zwirner \cite{CDIZ}. The one-loop vacuum energy at such a vacuum is
+Maximal supergravity in four dimensions can be gauged in many ways. Some gaugings have classical vacua with zero cosmological constant and all eight supersymmetries broken. The oldest examples come from the reduction of Cremmer, Scherk and Schwarz \cite{CSS}; others were found by Dall'Agata and Inverso \cite{DI,DI2} and by Catino, Dall'Agata, Inverso and Zwirner \cite{CDIZ}. The one-loop vacuum energy at such a vacuum is
 \begin{equation}\label{V1}V_1=\frac1{64\pi^2}\Str\M^4\log\M^2,\qquad \Str f(\M^2)=\sum_{\text{states}}(-1)^{2J}(2J+1)f(m^2),\end{equation}
 where $J$ is the spin. Dall'Agata and Zwirner \cite{DZ} proved that $\Str\M^2=\Str\M^4=0$ at all classical Minkowski vacua, partly with computer algebra, so that $V_1$ is finite and does not depend on a scale. Under two assumptions (an unbroken $\U(1)$, and masses given by charges) they also proved $\Str\M^6=0$ and $\Str\M^8>0$. They found $V_1<0$ in their examples, with partial analytical arguments and by numerical evaluation, and asked for a general proof. In \cite{CDIZ} the same sign was found numerically at all known vacua, and the question was asked again in the conclusions there. In 2025 Zwirner \cite[p.\ 12]{Zrev} describes the negative sign as an observation in all cases studied so far. For the vacua of Cremmer, Scherk and Schwarz with four arbitrary masses the authors of \cite{CDIZ} write that they were not able to prove it analytically.
 
@@ -64,6 +64,8 @@ Bedroya, Patino and Steinhardt \cite{BPS1,BPS2} showed in December 2026 that, un
 \end{itemize}
 
 \subsection{Changes from earlier versions}
+\emph{Version 3.1 (24 December 2026).} The vacuum with $\SO(3)\times\SO(3)$ symmetry is credited to Dall'Agata and Inverso \cite{DI2}, who found it; version 3.0 named only \cite{CDIZ}. No theorem and no number has changed.
+
 \emph{Version 3.0 (24 December 2026).} Sections~\ref{rk3} to~\ref{r3} with Theorem~\ref{rank3} are added: all vacua with broken supersymmetry whose largest invariant torus has rank three, and the sign for them. In version 2.1 the cases $w_m=0$, $w_m=\pm w_n$ and a vanishing sum were open. The family of Section~\ref{family} is now considered for all real $y$ (remark in Section~\ref{two2}). The work of Trott \cite{Tr} is cited. The theorems 1 to 11, their proofs and the old programs are unchanged.
 
 \emph{Version 2.1 (24 December 2026).} Micchelli's theorem \cite{Mic} is credited: versions 1.0 and 2.0 presented the sign for plane vectors as our result, because we did not know it. The theorems, their numbers, the proofs and the programs are unchanged.
@@ -230,7 +232,7 @@ The difference is $\gamma_+\bz_{12}=-\bar\gamma_-z_{13}$. If $z_{12}=0$, then $z
 The cases that (ii$'$) leaves out are treated in Sections~\ref{rk3} to~\ref{r3} if only one relation holds. For a torus of higher rank the $w_m$ are vectors, and (ii$'$) can be applied to a general $\U(1)$ in the torus. If the rank is three, the four vectors satisfy only one linear relation. So for a torus of rank three only three kinds of charges are not covered: some $w_m=0$, $w_m=\pm w_n$, or $\pm w_1\pm w_2\pm w_3\pm w_4=0$.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item $w_m=0$: the conclusion of (ii) holds if this is the only relation (Section~\ref{zeroch}).
-\item $w_m=\pm w_n$: the conclusion of (ii) is false in general, also if this is the only relation (Section~\ref{r3}). On the moduli space of the vacuum with $\SO(3)\times\SO(3)$ symmetry in \cite[Section 5]{CDIZ} there is an unbroken $\U(1)\times\U(1)$ with charges that are equal in pairs, and neutral vectors with non-zero mass.
+\item $w_m=\pm w_n$: the conclusion of (ii) is false in general, also if this is the only relation (Section~\ref{r3}). The vacuum with $\SO(3)\times\SO(3)$ symmetry was found in \cite[Section 4]{DI2}; on its moduli space, studied in \cite[Section 5]{CDIZ}, there is an unbroken $\U(1)\times\U(1)$ with charges that are equal in pairs, and neutral vectors with non-zero mass.
 \item A vanishing sum: the conclusion of (ii) is false in general. Section~\ref{family} has examples without tachyons. If $w_1+w_2+w_3+w_4=0$, there are eight more components, $\delta_m^+=A_{m^+}{}^{n^-q^-r^-}$ and $\delta_m^-=A_{m^-}{}^{n^+q^+r^+}$. If this is the only relation, the diagonal elements of the neutral block on $\La^2$ are $|\sigma_m|^2+|\delta_m^+|^2+|\delta_m^-|^2$. So the four neutral vectors are massless exactly if $\delta_m^\pm=0$ for all $m$ (then $\sigma=0$ by Proposition~\ref{neutral}), and then the torus of rank four exists. All vacua for which this is the only relation are found in Section~\ref{sumch}.
 \item Two or more relations: open.
 \end{itemize}
@@ -411,7 +413,7 @@ By Table~\ref{tab} the unbroken gauge group for $y>0$ is $\U(1)^3$, and $\SU(2)\
 \subsection{What is known about these vacua}\label{known}
 \emph{The point $y=0$.} We compared the masses, the gauge algebra and the residual group with the vacuum M4 of \cite{DIP}, whose gauge group is $[\SO(3,1)\times\SO(2,1)]\ltimes\R^8$ with residual group $\U(2)$. The reduction on a circle has the masses of Table~\ref{tab} at $\varrho=b=0$, all multiplicities included, and the embedding tensor at $y=0$ is that of a five-dimensional theory (floating point; this program is not in the repository). We did not compare the fermion shifts component by component. We found no paper that writes down the reduction to four dimensions. At $y=0$ there is a tower of Kaluza--Klein states on the circle, and $V_1$ does not contain it.
 
-\emph{The points $y>0$.} For $y>1$ the gauge algebra is that of known theories \cite{DI,CDIZ,MS}, but the ratios of the couplings are different, and the known flat vacua have a torus of rank four. The vacuum of \cite[Section 5]{CDIZ} belongs to the algebra $[\mathfrak{so}(3,1)\oplus\mathfrak{so}(3,1)]\ltimes\R^{16}$. Theories with $N=4$ supersymmetry and the gauge group $\SO(3,1)\times\SO(2,2)$ are known \cite{Inv,RWPT}. We searched the papers quoted in this section, the uplifts in \cite{MS,DIS}, the work on $N=4$ theories in \cite{RWPT,RWP}, the titles of the papers that cite \cite{DI,DZ,CDIZ,MS,DIP}, and recent preprints and repositories (INSPIRE, arXiv, DataCite, Zenodo, GitHub, last on 24 December 2026). We could not open the thesis of R.~Costantini on vacua of maximal supergravity in four dimensions (Padova, 2024) \cite{Cos}; its public abstract describes methods and names no vacuum. The thesis of S.~De Angelis \cite{DeA} was not accessible either, and we have not read other theses on the subject. So the family with $y>0$ may be contained in work that we do not know.
+\emph{The points $y>0$.} For $y>1$ the gauge algebra is that of known theories \cite{DI,CDIZ,MS}, but the ratios of the couplings are different, and the known flat vacua have a torus of rank four. The vacuum of \cite[Section 4]{DI2} and \cite[Section 5]{CDIZ} belongs to the algebra $[\mathfrak{so}(3,1)\oplus\mathfrak{so}(3,1)]\ltimes\R^{16}$. Theories with $N=4$ supersymmetry and the gauge group $\SO(3,1)\times\SO(2,2)$ are known \cite{Inv,RWPT}. We searched the papers quoted in this section, the uplifts in \cite{MS,DIS}, the work on $N=4$ theories in \cite{RWPT,RWP}, the titles of the papers that cite \cite{DI,DZ,CDIZ,MS,DIP}, and recent preprints and repositories (INSPIRE, arXiv, DataCite, Zenodo, GitHub, last on 24 December 2026). We could not open the thesis of R.~Costantini on vacua of maximal supergravity in four dimensions (Padova, 2024) \cite{Cos}; its public abstract describes methods and names no vacuum. The thesis of S.~De Angelis \cite{DeA} was not accessible either, and we have not read other theses on the subject. So the family with $y>0$ may be contained in work that we do not know.
 
 \section{Complements}
 \subsection{The supertrace of $\M^8$}
@@ -423,7 +425,7 @@ also if there are tachyons.\end{proposition}
 \begin{remark} Formula (4.7) of \cite{DZ} for $\Str\M^8$ is right if a single $\U(1)$ contributes. For several $\U(1)$ factors there are mixed terms, which are contained in the formula above. The conclusions of that paper do not change.\end{remark}
 
 \subsection{A vacuum with $\SO(3)\times\SO(3)$ symmetry}\label{so3}
-The vacuum of the $[\SO(3,1)\times\SO(1,3)]\ltimes T^{16}$ gauging in \cite[Table 5]{CDIZ} has only a torus of rank two, and its charges are equal in pairs. With $y=e^{-t/6}$ and the masses of that table,
+The vacuum of the $[\SO(3,1)\times\SO(1,3)]\ltimes T^{16}$ gauging, found in \cite[Section 4]{DI2}, has only a torus of rank two, and its charges are equal in pairs. With $y=e^{-t/6}$ and the masses of \cite[Table 5]{CDIZ},
 \begin{align*}H&=25-80y^3+64y^6+30y^8-48y^{11}+9y^{16}=(1-y)^4P(y),\\
 P&=25+100y+250y^2+420y^3+555y^4+600y^5+564y^6\\&\qquad+456y^7+315y^8+180y^9+90y^{10}+36y^{11}+9y^{12}.\end{align*}
 All coefficients of $P$ are positive, so $V_1<0$ at this vacuum.
@@ -771,6 +773,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{CSS} E.~Cremmer, J.~Scherk, J.~H.~Schwarz, Spontaneously broken $N=8$ supergravity, Phys.\ Lett.\ B 84 (1979) 83--86.
 \bibitem{DIP} G.~Dall'Agata, G.~Inverso, D.~Partipilo, Old and new vacua of 5D maximal supergravity, JHEP 04 (2021) 039, arXiv:2101.04149.
 \bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70--95, arXiv:1112.3345.
+\bibitem{DI2} G.~Dall'Agata, G.~Inverso, de Sitter vacua in $N=8$ supergravity and slow-roll conditions, Phys.\ Lett.\ B 718 (2013) 1132--1136, arXiv:1211.3414.
 \bibitem{DIM} G.~Dall'Agata, G.~Inverso, A.~Marrani, Symplectic deformations of gauged maximal supergravity, JHEP 07 (2014) 133, arXiv:1405.2437.
 \bibitem{DIS} G.~Dall'Agata, G.~Inverso, P.~Spezzati, Uplifts of maximal supergravities and transitions to non-geometric vacua, JHEP 08 (2019) 014, arXiv:1903.11619.
 \bibitem{DIT} G.~Dall'Agata, G.~Inverso, M.~Trigiante, Evidence for a family of $\SO(8)$ gauged supergravity theories, Phys.\ Rev.\ Lett.\ 109 (2012) 201301, arXiv:1209.0760.
