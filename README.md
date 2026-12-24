@@ -1,6 +1,6 @@
 # The sign of the one-loop vacuum energy in gauged maximal supergravity, and a family of flat vacua
 
-**Arhan Canli** (Quantavane). Preprint, version 3.1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 3.1.2, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 Maximal supergravity in four dimensions can be gauged in many ways. Some of these theories have classical vacua with zero vacuum energy and no supersymmetry left. The one-loop correction to the energy of such a vacuum is finite. In all known examples it came out negative, in general by numerical evaluation. Dall'Agata and Zwirner asked for a proof in 2012.
 
@@ -28,7 +28,7 @@ Consider a gauged maximal supergravity in four dimensions that has an action, at
 The paper also has a formula for Str M⁸ on the second family of Gram matrices, an exact treatment of the vacuum with SO(3)×SO(3) symmetry, and an example of a spectrum of charges with no tachyon, vanishing supertraces and *positive* energy. So the constraints of the gauging are needed for the sign. No vacuum with a torus of rank three or four has that spectrum.
 
 ## What is not proved
-- **The sign at vacua whose largest invariant torus has rank two, one or zero.** For rank two there are 17 types of charges; it is not known in general which of them occur. Examples with a proof are the vacuum with SO(3)×SO(3) symmetry and the family of Section 7 at y = 0 with one more modulus. For rank one and zero not even the types are listed.
+- **The sign at vacua whose largest invariant torus has rank two, one or zero.** For rank two there are 17 types of charges; it is not known in general which of them occur. Examples with a proof are the vacuum with SO(3)×SO(3) symmetry and the family of Section 7 at y = 0 with one more modulus. Further examples, with a computer-assisted proof, are in the later paper [quantavane-n8-flat-vacua](https://github.com/arhancanli/quantavane-n8-flat-vacua) (Theorems 3(d) and 4); at some of these vacua Str exp(-tM²) is negative for some t, so the positivity of this function, from which the sign is derived here, does not extend to all vacua. For rank one and zero not even the types are listed.
 - A proof by hand of the inequality for the second type of Gram matrix.
 - Anything about gaugings without an action, higher loops, or massive string and Kaluza-Klein states. For vacua that come from a circle the states on the circle are not included.
 
@@ -51,6 +51,7 @@ The paper also has a formula for Str M⁸ on the second family of Gram matrices,
 How to run them is described in `programs/README.txt`. The workflow *Checks* runs the short programs, the workflow *Interval computations* runs both long programs in 16 jobs, about five core hours together. The complete run of 23 December 2026 certified all parts of both programs, with 19 876 525 and 20 577 758 boxes (three-charge case included). These programs are unchanged.
 
 ## Version history
+- **3.1.2 (24 December 2026).** Pointer to [quantavane-n8-flat-vacua](https://github.com/arhancanli/quantavane-n8-flat-vacua). No theorem and no number has changed.
 - **3.1 and 3.1.1 (24 December 2026).** Credit corrected (3.1.1 also in Section 1.1): the vacuum with SO(3)×SO(3) symmetry was found by G. Dall'Agata and G. Inverso (arXiv:1211.3414). No theorem and no number has changed.
 - **3.0 (24 December 2026).** Vacua with all supersymmetry broken whose largest invariant torus has rank three (Theorem 12, Sections 9 to 13): the complete list, and the sign. The work of Trott and the vacuum M5 of Dall'Agata, Inverso and Partipilo are credited. The numbers of the theorems and sections up to Section 8 are those of version 2.1.
 - **2.1 (24 December 2026).** Micchelli's theorem of 1986 is credited for the sign at plane vectors, which versions 1.0 and 2.0 presented as our result.
