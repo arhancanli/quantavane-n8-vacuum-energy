@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install numpy
+      - run: python3 -m pip install numpy scipy
       - name: Tensor identities, whole matrices modulo a prime
         run: ./run_and_check.sh python3 identities_matrices.py
       - name: Tensor identities, integers, other code
@@ -31,3 +31,21 @@ jobs:
         run: ./run_and_check.sh python3 torus_formulas.py
       - name: Complements and constants
         run: ./run_and_check.sh python3 examples.py
+      - name: Torus of rank four, the neutral vectors are massless
+        run: |
+          ./run_and_check.sh python3 neutral_check.py
+          ./run_and_check.sh python3 cases_check.py
+      - name: One unbroken U(1), relations between the charges
+        run: |
+          ./run_and_check.sh python3 r4_check.py
+          ./run_and_check.sh python3 charges_check.py
+      - name: Family of vacua, constraints and dV = 0 for all parameters
+        run: ./run_and_check.sh python3 exact1.py
+      - name: Family of vacua, masses in the 56-dimensional formalism
+        run: ./run_and_check.sh python3 exact2.py
+      - name: Family of vacua, masses from the two-body operator
+        run: ./run_and_check.sh python3 exact3.py
+      - name: Family of vacua, one-loop energy
+        run: ./run_and_check.sh python3 oneloop.py
+      - name: Family of vacua, independent program
+        run: ./run_and_check.sh python3 second_sl8.py

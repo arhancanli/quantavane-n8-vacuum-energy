@@ -11,14 +11,14 @@
 % ---- numbers of the complete run of the two interval programs, three-charge case included
 \newcommand{\FirstRun}{$19\,876\,525$ boxes}
 \newcommand{\SecondRun}{$20\,577\,758$}
-\title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity}
+\title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity,\\and a family of flat vacua}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, December 2026}
+\date{Preprint, version 2.0, December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-At a classical Minkowski vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken, the one-loop vacuum energy is finite. In all examples it was found to be negative, in general by numerical evaluation. We prove three statements about such vacua. (i) For every gauging with an action the mass-squared operator on the $2^8$ states is at most a two-body operator. Hence the supertraces of $\M^2$, $\M^4$ and $\M^6$ vanish at every such vacuum; for $\M^6$ this was known under two assumptions, an unbroken $\U(1)$ and masses given by charges. (ii) If a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant and its four neutral vectors are massless, then the masses are lengths of sums of charge vectors, any three charges lie in a Euclidean plane, and the matrix of scalar products is one of two explicit types: four vectors in a plane, or the type of the moduli space of the $\SO^*(8)$ gauging. (iii) If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors, which include all Cremmer--Scherk--Schwarz vacua, the proof of (iii) is by hand. For the second type it is computer-assisted: a compact part of the parameter space is covered by interval arithmetic, with two independent programs. We also show that vanishing supertraces and the absence of tachyons alone do not fix the sign. The sign at vacua with a smaller unbroken torus remains open. The paper has not been peer reviewed.
+At a classical Minkowski vacuum of gauged maximal supergravity in four dimensions with all supersymmetry broken, the one-loop vacuum energy is finite. In all examples it was found to be negative, in general by numerical evaluation. We prove four statements about such vacua. (i) For every gauging with an action the mass-squared operator on the $2^8$ states is at most a two-body operator. Hence the supertraces of $\M^2$, $\M^4$ and $\M^6$ vanish at every such vacuum; for $\M^6$ this was known under two assumptions, an unbroken $\U(1)$ and masses given by charges. (ii) If a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant, then its four neutral vectors are massless, the masses are lengths of sums of charge vectors, any three charges lie in a Euclidean plane, and the matrix of scalar products is one of two explicit types: four vectors in a plane, or the type of the moduli space of the $\SO^*(8)$ gauging. A single unbroken $\U(1)$ is enough if its charges on the gravitini satisfy a short list of inequalities. This answers, for such charges, one part of a question of Dall'Agata and Zwirner. (iii) If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. For plane vectors, which include all Cremmer--Scherk--Schwarz vacua, the proof of (iii) is by hand. For the second type it is computer-assisted: a compact part of the parameter space is covered by interval arithmetic, with two independent programs. (iv) We give a family of vacua with a coupling parameter $y\ge0$ and moduli, without tachyons, at which no torus of rank four leaves the shifts invariant. A direct proof shows that the one-loop vacuum energy of the four-dimensional theory is strictly negative on the whole family. Its point $y=0$ is known: it is the reduction on a circle of a five-dimensional vacuum of Dall'Agata, Inverso and Partipilo. For $y>0$ we have not found the family in the literature. We also show that vanishing supertraces and the absence of tachyons alone do not fix the sign. The sign at vacua with other unbroken symmetry remains open. The paper has not been peer reviewed.
 \end{abstract}
 
 \section{The question and the result}
@@ -29,29 +29,38 @@ where $J$ is the spin. Dall'Agata and Zwirner \cite{DZ} proved that $\Str\M^2=\S
 \begin{theorem}\label{main} Consider a gauged maximal supergravity in four dimensions that has an action, at a classical Minkowski vacuum with all supersymmetry broken.
 \begin{enumerate}\setlength{\itemsep}{1pt}
 \item[(i)] The mass-squared operator on the $2^8$ states is at most a two-body operator. Hence $\Str\M^2=\Str\M^4=\Str\M^6=0$.
-\item[(ii)] Suppose that a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant and that its four neutral vectors are massless, as at all Cremmer--Scherk--Schwarz vacua and at every vacuum with an unbroken $\U(1)^4$ that acts faithfully on the gravitini. Then the squared masses are the squares of sums of charge vectors, any three charges lie in a Euclidean plane, and the Gram matrix is that of four plane vectors or that of the $\SO^*(8)$ moduli space.
-\item[(iii)] If in addition there is no tachyon, the one-loop vacuum energy is strictly negative. The proof is by hand for plane vectors; it is computer-assisted (interval arithmetic) in the second case.
+\item[(ii)] Suppose that a torus of rank four in $\SU(8)$ leaves the fermion shifts invariant, as at all Cremmer--Scherk--Schwarz vacua and at every vacuum with an unbroken $\U(1)^4$ that acts faithfully on the gravitini. Then its four neutral vectors are massless, the squared masses are the squares of sums of charge vectors, any three charges lie in a Euclidean plane, and the Gram matrix is that of four plane vectors or that of the $\SO^*(8)$ moduli space.
+\item[(ii$'$)] The assumption of (ii) holds if the fermion shifts are invariant under a $\U(1)$ in $\SU(8)$, for example an unbroken $\U(1)$ of the gauge group, with charges $\pm w_1,\dots,\pm w_4$ of the gravitini such that all $w_m$ are non-zero, their absolute values are different, no sum $\pm w_1\pm w_2\pm w_3\pm w_4$ vanishes, and at most one relation $2w_m=\pm w_n\pm w_q$ with three different $m,n,q$ holds.
+\item[(iii)] If in addition to (ii) or (ii$'$) there is no tachyon, the one-loop vacuum energy is strictly negative. The proof is by hand for plane vectors; it is computer-assisted (interval arithmetic) in the second case.
 \end{enumerate}
 \end{theorem}
 
-The precise setting is as follows. ``Has an action'' means that the embedding tensor is in the $\mathbf{912}$ and satisfies the quadratic constraints. A vacuum is a point with $V=0$ and $dV=0$; tachyons are allowed in (i) and (ii). The $2^8$ states contain the goldstinos and the Goldstone bosons, each with the mass of the gravitino or vector that absorbs it; this and the notion of a two-body operator are explained in Section~\ref{fock}. The Gram matrix of the second type is, up to the signs and the order of the charges $q_1,\dots,q_4$,
+Part (iv) of the abstract is Theorem~\ref{fam} in Section~\ref{family}. The precise setting is as follows. ``Has an action'' means that the embedding tensor is in the $\mathbf{912}$ and satisfies the quadratic constraints. A vacuum is a point with $V=0$ and $dV=0$; tachyons are allowed in (i), (ii) and (ii$'$). In (ii$'$) a relation is counted up to a common sign and the order of $n,q$; the charge vectors of the masses are not the numbers $w_m$. The $2^8$ states contain the goldstinos and the Goldstone bosons, each with the mass of the gravitino or vector that absorbs it; this and the notion of a two-body operator are explained in Section~\ref{fock}. The Gram matrix of the second type is, up to the signs and the order of the charges $q_1,\dots,q_4$,
 \begin{equation}\label{G}q_i\cdot q_j=a_ia_j\rho_{ij},\quad \rho_{ii}=1,\quad \rho_{12}=\rho_{34}=-\cos A,\ \ \rho_{13}=\rho_{24}=-\cos B,\ \ \rho_{14}=\rho_{23}=-\cos C,\end{equation}
 with $A+B+C=\pi$ and with the gravitino masses $a_i$. For $A,B,C>0$ this matrix has a negative eigenvalue: only the triples of charges are Euclidean, and states with four charges can be tachyonic. Statement (iii) says that wherever they are not, the sign is still negative.
 
 \subsection{What was known and what is new}
-The charge formula for the masses, the family of vacua of the $\SO^*(8)=\SO(6,2)$ gauging with its masses, the vanishing of $\Str\M^6$ under the two assumptions, and the numerical evidence for the sign are due to \cite{DZ,CDIZ}. What we add to these papers is the two-body theorem and with it $\Str\M^6=0$ without these assumptions; the classification in (ii); and the proof of the sign in (iii).
+The charge formula for the masses, the family of vacua of the $\SO^*(8)=\SO(6,2)$ gauging with its masses, the vanishing of $\Str\M^6$ under the two assumptions, and the numerical evidence for the sign are due to \cite{DZ,CDIZ}. What we add to these papers is the two-body theorem and with it $\Str\M^6=0$ without these assumptions; the classification in (ii) and its extension (ii$'$); and the proof of the sign in (iii).
 
-For M-theory on flat manifolds Aparici, Basile, Valeixo Bento and Montero \cite{ABVM} proved in October 2026 that the one-loop energy is never positive, with a perfect square that is closely related to equation \eqref{prod} below. For flat compactifications the result on the sign is theirs. A Cremmer--Scherk--Schwarz reduction with a twist in $\USp(8)$ is the case that we need here, for the four-dimensional theory and without the tower of Kaluza--Klein states.
+The question behind (ii$'$) is asked in \cite{DZ}. In their Section~4 Dall'Agata and Zwirner assume that there is an unbroken $\U(1)$ under which the gravitini are charged and that the masses are given by the charges. They show that then there are always four unbroken $\U(1)$ factors and the charges come in pairs of opposite sign. In Section~5 they ask whether there are counterexamples, or whether the two assumptions can be proven on general grounds. Part (ii$'$) says that for general charges the second assumption follows from the first. For special charges it does not. A first vacuum whose masses do not follow the formula was found by Catino, Dall'Agata, Inverso and Zwirner \cite[Section 5]{CDIZ}; on its moduli space the gravitino charges are equal in pairs, and there are tachyons away from one point. The family of Section~\ref{family} is an example without tachyons.
+
+Part (ii$'$) and the masslessness of the neutral vectors bring no known vacuum and no new mass spectrum under the theorem: at all known vacua to which they apply, a torus of rank four with four massless neutral vectors was known before. The gain is for gaugings that have not been studied yet.
+
+The point $y=0$ of the family in Section~\ref{family} is a vacuum of five-dimensional maximal supergravity found by Dall'Agata, Inverso and Partipilo \cite{DIP}, reduced on a circle. For $y>0$ we have not found the family in the literature. What was searched is said in Section~\ref{known}.
+
+For M-theory on flat manifolds Aparici, Basile, Valeixo Bento and Montero \cite{ABVM} proved in October 2026 that the one-loop energy is never positive, with a perfect square that is closely related to equation \eqref{prod} below. For flat compactifications the result on the sign is theirs. Earlier Dall'Agata and Zwirner (\cite{DZ2}, see also \cite{Zw}) computed the one-loop potential, including the Kaluza--Klein states, for compactifications of maximal supergravity on flat manifolds and found it negative in all examples. A Cremmer--Scherk--Schwarz reduction with a twist in $\USp(8)$ is the case that we need here, for the four-dimensional theory and without the tower of Kaluza--Klein states.
 
 Bedroya, Patino and Steinhardt \cite{BPS1,BPS2} showed in December 2026 that, under stated conditions, the potential of a Scherk--Schwarz compactification on a circle is the circumference times the thermal free-energy density of the higher-dimensional theory. They derive bounds on its slope and curvature in the direction of the radius and show that its critical points are perturbatively unstable. For circles with a further twist they give inequalities between the potentials of different twists, but no bound for a single one. The sign at the vacua considered here does not follow from these results. Apart from the papers named in this section we found no earlier proof of the sign.
 
 \subsection{What is not proved}
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item The sign at vacua where the unbroken torus has rank less than four. One such vacuum, with symmetry $\SO(3)\times\SO(3)$, is treated in Section~\ref{so3}; its neighbours are not.
-\item That the neutral vectors are always massless in (ii). We assume it.
+\item The sign at vacua with other unbroken symmetry. If a torus leaves the shifts invariant, the open cases are: some $w_m=0$; $w_m=\pm w_n$; a vanishing sum $\pm w_1\pm w_2\pm w_3\pm w_4$; two or more relations $2w_m=\pm w_n\pm w_q$. In the second and the third case the conclusion of (ii) can be false. Two examples with a proof of the sign are the vacuum with symmetry $\SO(3)\times\SO(3)$ in Section~\ref{so3} and the family in Section~\ref{family}.
 \item A proof by hand of the inequality for the second type of Gram matrix.
-\item Anything about gaugings without an action, about higher loops, or about massive string or Kaluza--Klein states.
+\item Anything about gaugings without an action, about higher loops, or about massive string or Kaluza--Klein states. The energies in this paper are those of the four-dimensional theory.
 \end{itemize}
+
+\subsection{Changes from version 1.0}
+In version 1.0 part (ii) assumed that the four neutral vectors are massless. This is now proved (Proposition~\ref{neutral}). Part (ii$'$), that is Section~\ref{one}, and the family of Section~\ref{family} are new. The other proofs and the interval computations are unchanged.
 
 \section{The mass-squared operator is a two-body operator}
 \subsection{States and operators}\label{fock}
@@ -132,12 +141,42 @@ This is \eqref{T4} with $8-n$ in place of $n$. \hfill$\qed$
 The identities for general tensors in this proof, namely the expressions for (2.13), (2.14), (2.15), (2.19), (A.4), $64g$, the contraction of (A.1) and the three conjugations, are also checked by two programs in exact arithmetic (Section~\ref{prog}).
 
 \section{Vacua with a torus of rank four}\label{torus}
-We prove part (ii). Let $T\subset\SU(8)$ be a torus of rank four that leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant. All gravitini are massive, so $A_{ij}$ is an invariant non-degenerate symmetric form and the weights of $\C^8$ come in pairs of opposite sign. Since the rank is four, they are $\pm e_1,\dots,\pm e_4$ with independent $e_m$. We write $m^\pm$ for the corresponding basis vectors; $m,q,r,n,l$ are used for pairs and $s,t,u=\pm$ for signs. Only $A_{m^+m^-}=\mu_m$ is non-zero, and by a transformation in $\U(8)$, under which all equations used below are covariant, $\mu_m>0$. So $h$ is diagonal with entries $h_m=2\mu_m^2$.
+We prove part (ii). Let $T\subset\SU(8)$ be a torus of rank four that leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant. All gravitini are massive, so $A_{ij}$ is an invariant non-degenerate symmetric form and the weights of $\C^8$ come in pairs of opposite sign. Since the rank is four, they are $\pm e_1,\dots,\pm e_4$ with independent $e_m$. We write $m^\pm$ for the corresponding basis vectors; $m,q,r,n,l$ are used for pairs and $s,t,u=\pm$ for signs. Only $A_{m^+m^-}=\mu_m$ is non-zero, and by a transformation in $\U(8)$ we make $\mu_m>0$. All equations used below are covariant under $\U(8)$ except (S): $\epsilon$ is invariant under $\SU(8)$ only, so after this step the left side of (S) has a factor $e^{i\psi}$ with a real $\psi$. The matrix $h$ is diagonal with entries $h_m=2\mu_m^2$.
 
 $A_i{}^{jkl}$ is non-zero only if the weights of $j,k,l$ add up to that of $i$. For three different indices this means $\{j,k,l\}=\{i,n^+,n^-\}$ with another pair $n$. Put $\alpha_{i,n}=A_i{}^{i\,n^+n^-}$. The equation $B=9h$ reads $\sum_n|\alpha_{i,n}|^2=3\mu_m^2$ for $i=m^\pm$.
 
-\emph{Step 1.} The four neutral vectors are the states $m^+m^-$. By \eqref{T4} their diagonal elements are
-$3h_m+2\Rl\sum_n\alpha_{m^+,n}\bar\alpha_{m^-,n}$. They vanish by assumption. By the Cauchy--Schwarz inequality the sum is at least $-3\mu_m^2$, with equality only if $\alpha_{m^-,n}=-\alpha_{m^+,n}$. So this holds, and we write $z_{mn}=\alpha_{m^+,n}$; thus $\alpha_{m^s,n}=s\,z_{mn}$. The whole neutral $4\times4$ block vanishes, since it is hermitian with eigenvalues $0$. A two-body operator that commutes with $T$ can change a state only by replacing one neutral pair by another one, and these matrix elements are zero. So $\M^2$ is diagonal on all states.
+\subsection{The neutral vectors are massless}
+\begin{proposition}\label{neutral} At a vacuum with a torus of rank four as above, the four neutral vectors, that is the states $m^+m^-$, are massless.\end{proposition}
+\begin{proof} For $m\ne n$ let $\sigma_{mn}=\alpha_{m^+,n}+\alpha_{m^-,n}$ and $p_{mn}=\alpha_{m^+,n}-\alpha_{m^-,n}$; $\sigma_m$ is the row of the $\sigma_{mn}$. By \eqref{T4} and $B=9h$ the neutral $4\times4$ block of $\M^2$ on $\La^2$ has the diagonal elements $3h_m+2\Rl\sum_n\alpha_{m^+,n}\bar\alpha_{m^-,n}=|\sigma_m|^2$ and the off-diagonal elements $\sigma_{mn}\bar\sigma_{nm}$. So the claim is $\sigma=0$. We collect equations; $m,n,k,\dots$ are different pairs.
+
+The trace condition and $B=9h$ are
+\begin{equation}\label{N1}\sum_m\sigma_{mn}=0\ \text{ for each }n,\qquad\sum_n\bigl(|p_{mn}|^2+|\sigma_{mn}|^2\bigr)=12\mu_m^2 .\end{equation}
+By \eqref{X} and \eqref{BC}, $[h]-\frac12[W]=2([I]-II)$ on $\La^3$. Between the states $m^sn^+n^-$ and $m^sk^+k^-$ the left side is $\sigma_{nk}\bar\sigma_{kn}$ and the right side is $-2(\sigma_{nk}\bar\alpha_{m^s,n}+\alpha_{m^s,k}\bar\sigma_{kn})$. The difference and the sum over $s=\pm$ give
+\begin{equation}\label{N3}\sigma_{nk}\bar p_{mn}+p_{mk}\bar\sigma_{kn}=0,\qquad\sigma_{nk}\bar\sigma_{kn}+\sigma_{nk}\bar\sigma_{mn}+\sigma_{mk}\bar\sigma_{kn}=0 .\end{equation}
+By \eqref{N1} the second equation is the same as
+\begin{equation}\label{N3b}\sigma_{mn}\bar\sigma_{mk}=\sigma_{m'n}\bar\sigma_{m'k},\qquad\{m,m',n,k\}=\{1,2,3,4\}.\end{equation}
+The diagonal elements at $m^sn^+n^-$ give
+\begin{equation}\label{N4}h_m-h_n+2\Rl\sum_{r}\alpha_{m^s,r}\bar\sigma_{nr}-2|\alpha_{m^s,n}|^2+|\alpha_{n^+,m}|^2+|\alpha_{n^-,m}|^2+|\sigma_n|^2-2|\sigma_{nm}|^2=0 ,\end{equation}
+where $r\ne m,n$. We add the equations for $s=\pm$ and the same with $m,n$ exchanged and get $|\sigma_m+\sigma_n|^2=2|\sigma_{mn}|^2+2|\sigma_{nm}|^2$. The components $m$ and $n$ of the row $\sigma_m+\sigma_n$ are $\sigma_{nm}$ and $\sigma_{mn}$, the two others are $-\sigma_{lr}$ and $-\sigma_{rl}$ by \eqref{N1}. So
+\begin{equation}\label{N5}|\sigma_{lr}|^2+|\sigma_{rl}|^2=|\sigma_{mn}|^2+|\sigma_{nm}|^2,\qquad\{m,n,r,l\}=\{1,2,3,4\}.\end{equation}
+Finally (S), for the gravitino $m^s$ and the three indices $m^{-s},n^+,n^-$, is
+\[s\,e^{i\psi}\bigl(2\alpha_{m^s,r}\alpha_{m^s,l}+\alpha_{m^s,r}\sigma_{rl}+\alpha_{m^s,l}\sigma_{lr}\bigr)=2\mu_m\bar\alpha_{m^{-s},n} .\]
+The sum over $s=\pm$ and \eqref{N1} give
+\begin{equation}\label{N7}-e^{i\psi}\bigl(p_{mr}\sigma_{nl}+p_{ml}\sigma_{nr}\bigr)=2\mu_m\bar\sigma_{mn},\qquad\{m,n,r,l\}=\{1,2,3,4\}.\end{equation}
+
+\emph{Case A: $\sigma_{nk}\ne0=\sigma_{kn}$ for some pair.} Let $n=1$, $k=2$. By \eqref{N3} $\sigma_{31}=\sigma_{41}=0$ and $p_{31}=p_{41}=0$. Then \eqref{N7} for $(m,n)=(3,2)$ and $(4,2)$ gives $\sigma_{32}=\sigma_{42}=0$, and \eqref{N1} for the column $2$ gives $\sigma_{12}=0$, a contradiction.
+
+\emph{Case B: $\sigma_{nk}$ and $\sigma_{kn}$ are always both zero or both not zero.} In the second case draw an edge $nk$. By \eqref{N1} a vertex with an edge has at least two of them. By \eqref{N5} two complementary pairs are both edges or both not. So if there is an edge, the graph is a $4$-cycle or complete.
+
+\emph{The $4$-cycle}, without the edges $14$ and $23$. By \eqref{N1} $\sigma_{31}=-\sigma_{21}$, $\sigma_{42}=-\sigma_{12}$, $\sigma_{43}=-\sigma_{13}$, $\sigma_{34}=-\sigma_{24}$, and \eqref{N5} gives $|\sigma_{21}|^2=|\sigma_{24}|^2=:\xi>0$ and $|\sigma_{12}|^2=|\sigma_{13}|^2=:\eta>0$. Row $1$: by \eqref{N7} for $n=2,3$, $|p_{13}|=|p_{12}|=2\mu_1\sqrt{\eta/\xi}$; by \eqref{N3} for the pair $2,4$, $|p_{14}|=2\mu_1$; so \eqref{N1} reads $8\mu_1^2\eta/\xi+4\mu_1^2+2\eta=12\mu_1^2$, and $\eta<\xi$. Row $2$: in the same way $|p_{24}|=|p_{21}|=2\mu_2\sqrt{\xi/\eta}$, $|p_{23}|=2\mu_2$, $8\mu_2^2\xi/\eta+4\mu_2^2+2\xi=12\mu_2^2$, and $\xi<\eta$. This is a contradiction.
+
+\emph{The complete graph.} Let $a=\sigma_{31}/\sigma_{41}$; by \eqref{N1} $a\ne0,-1$. The six equations \eqref{N3b} with \eqref{N1} show that $a$ is real and that there are numbers $\beta_1,\dots,\beta_4$ with
+\begin{align*}(\sigma_{21},\sigma_{31},\sigma_{41})&=\beta_1(-1-a,\,a,\,1),&(\sigma_{12},\sigma_{32},\sigma_{42})&=\beta_2(-1-a,\,1,\,a),\\
+(\sigma_{13},\sigma_{23},\sigma_{43})&=\beta_3(a,\,1,\,-1-a),&(\sigma_{14},\sigma_{24},\sigma_{34})&=\beta_4(1,\,a,\,-1-a).\end{align*}
+By \eqref{N5} all $|\beta_n|$ are equal; call them $\beta>0$. The first equation \eqref{N3} for $m=1$ and the pairs $23$, $24$, $34$ gives $p_{13}=-\beta_3\bar p_{12}/\bar\beta_2$ and $p_{14}=-\beta_4\bar p_{12}/\bar\beta_2=\beta_4p_{12}/\beta_2$. So $p_{12}/\beta_2=i\theta$ with real $\theta$, and $(p_{12},p_{13},p_{14})=i\theta(\beta_2,\beta_3,\beta_4)$. Now \eqref{N7} for $m=1$, $n=2$ is $-i\theta e^{i\psi}(1+a)\beta_3\beta_4=-2\mu_1(1+a)\bar\beta_2$, so $|\theta|\beta=2\mu_1$, and \eqref{N1} for $m=1$ is $12\mu_1^2+\beta^2\bigl((1+a)^2+a^2+1\bigr)=12\mu_1^2$. This is impossible. Hence $\sigma=0$.\end{proof}
+
+\subsection{The masses}
+\emph{Step 1.} By Proposition~\ref{neutral} $\alpha_{m^-,n}=-\alpha_{m^+,n}$. We write $z_{mn}=\alpha_{m^+,n}$; thus $\alpha_{m^s,n}=s\,z_{mn}$. The neutral $4\times4$ block of $\M^2$ on $\La^2$ vanishes. A two-body operator that commutes with $T$ can change a state only by replacing one neutral pair by another one, and these matrix elements are zero. So $\M^2$ is diagonal on all states.
 
 \emph{Step 2.} For two different pairs \eqref{T4} gives on $m^sq^t$
 \[\M^2=h_m+h_q+x_{mq}+2st\,G_{mq},\quad x_{mq}=\mu_m^2+\mu_q^2-|z_{mq}|^2-|z_{qm}|^2,\quad G_{mq}=\sum_{n\ne m,q}\Rl z_{mn}\bz_{qn}.\]
@@ -158,7 +197,36 @@ So $\M^2=|q_S|^2$, where the state $S$ has the charge $q_S=\sum_{m^s\in S}s\,q_m
 
 \emph{The $\SO^*(8)$ moduli space.} The masses in \cite[(4.24)--(4.30)]{CDIZ} depend on $x_1,x_2,x_3>0$ and on $e_1,e_2,e_3$. Put $x_i^2=\tan\varphi_i$, $0<\varphi_i<\frac\pi2$. With the identity $(\tan\varphi-\tan\varphi')^2=(1+\tan^2\varphi)(1+\tan^2\varphi')\sin^2(\varphi-\varphi')$ the formulas give, up to signs of the charges, $\rho_{12}=\rho_{34}=\cos2(\varphi_1-\varphi_2)$, $\rho_{13}=\rho_{24}=\cos2(\varphi_1-\varphi_3)$, $\rho_{14}=\rho_{23}=\cos2(\varphi_2-\varphi_3)$, and four masses, which are free if the gauge coupling is counted as an overall scale. After sign changes these are the matrices \eqref{G} with $A,B,C>0$ or a limit of them.
 
-\emph{The two cases named in the theorem.} At a Cremmer--Scherk--Schwarz vacuum the Cartan torus of $\USp(8)$ leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant and the neutral vectors are massless; here all charges are on one line, $q_m=m_m$. If the unbroken gauge group contains a $\U(1)^4$ that acts faithfully on the gravitini, its rank on $\C^8$ is four and its gauge fields are four independent neutral massless vectors. There are only four neutral vectors, the states $m^+m^-$. So the assumption holds. \hfill$\qed$
+\emph{The two cases named in the theorem.} At a Cremmer--Scherk--Schwarz vacuum the Cartan torus of $\USp(8)$ leaves $A_{ij}$ and $A_i{}^{jkl}$ invariant and the neutral vectors are massless; here all charges are on one line, $q_m=m_m$. If the unbroken gauge group contains a $\U(1)^4$ that acts faithfully on the gravitini, its rank on $\C^8$ is four and its gauge fields are four independent neutral massless vectors. So $T$ exists. \hfill$\qed$
+
+\section{One unbroken $\U(1)$}\label{one}
+We prove part (ii$'$). Let a $\U(1)$ in $\SU(8)$ leave the shifts invariant. $A_{ij}$ is an invariant non-degenerate form, so the charges of the gravitini are $\pm w_1,\dots,\pm w_4$; we write $m^\pm$ for the basis vectors as before. By assumption the eight charges are different and not zero. So $A_{ij}\ne0$ only for $\{i,j\}=\{m^+,m^-\}$, and $A_i{}^{jkl}\ne0$ only if the charges of $j,k,l$ add up to that of $i$.
+
+If $i$ is one of $j,k,l$, the two others have opposite charges, so they are $n^+,n^-$. If $i$ is not one of them and two of them have opposite charges, the third one has the charge of $i$, which is impossible. Otherwise $j,k,l$ belong to three different pairs. If the pair of $i$ is not among them, then $\pm w_1\pm w_2\pm w_3\pm w_4=0$, which is excluded. If it is, then the partner of $i$ occurs and $2w_m=\pm w_n\pm w_q$.
+
+\emph{No relation.} If there is no relation of the last form, only $\mu_m$ and the components $\alpha_{i,n}$ of Section~\ref{torus} are left. They are invariant under the full torus of rank four with the weights $\pm e_1,\dots,\pm e_4$, and (ii) applies.
+
+\emph{One relation.} After a change of names $2w_1=w_2+w_3$. There are two more components, $\gamma_+=A_{1^+}{}^{1^-2^+3^+}$ and $\gamma_-=A_{1^-}{}^{1^+2^-3^-}$. We show that they vanish. Let $g_\pm=|\gamma_\pm|^2$. In the equations of the proof of Proposition~\ref{neutral} this changes the following: $\sum_n|\alpha_{1^\pm,n}|^2+g_\pm=3\mu_1^2$; the left side of \eqref{N4} gets the term $+g_s$ for $m=2,3$, $n=1$ and the term $-g_s$ for $m=1$, $n=2,3$; in (S) the bracket for $m=1$, $n=4$ gets the term $-\gamma_+\gamma_-$ for both signs $s$. The trace condition and \eqref{N3} do not change.
+
+\emph{First, $\sigma=0$.} In the sums that lead to \eqref{N5} and \eqref{N7} the new terms cancel. In the second equation \eqref{N1} the right side for $m=1$ becomes $12\mu_1^2-2g_+-2g_-$. The three contradictions in the proof of Proposition~\ref{neutral} remain. So $\sigma=0$ and $\alpha_{m^s,n}=s\,z_{mn}$.
+
+\emph{Second, the moduli of the $z_{mn}$.} Now \eqref{N4} for $m=2$, $n=1$ and both signs $s$ gives $g_+=g_-=:g$ and $\mu_1^2-|z_{12}|^2=\mu_2^2-|z_{21}|^2+\frac g2$. The same holds with $3$ in place of $2$. For all other pairs $\mu_m^2-|z_{mn}|^2=\mu_n^2-|z_{nm}|^2$. For $m\ne1$ the three-particle states with the charge of $m^s$ are only the states $m^sn^+n^-$; there $\M^2=[h]+2([I]-II)$ is diagonal with elements $h_m+4(\mu_m^2-|z_{mn}|^2)$. The goldstino of $m^s$, with components $s\,z_{mn}$, has $\M^2=h_m$ and the norm $\sum_n|z_{mn}|^2=3\mu_m^2$. So $|z_{mn}|=\mu_m$ for $m=2,3,4$, and therefore $|z_{12}|^2=|z_{13}|^2=\mu_1^2-\frac g2$ and $|z_{14}|=\mu_1$.
+
+\emph{Third, $g=0$.} Suppose that $g>0$. Let $P=\Rl z_{13}\bz_{23}$ and $Q=\Rl z_{12}\bz_{32}$. As in Step~3 of Section~\ref{torus}, \eqref{X} on the states $1^s2^t3^u$ gives, now with the terms from $\gamma_\pm$,
+\[\Rl z_{14}\bz_{24}=P-\tfrac g4,\qquad\Rl z_{14}\bz_{34}=Q-\tfrac g4 .\]
+The three-particle states with the charge of $1^+$ are $1^+n^+n^-$ and $f=1^-2^+3^+$. On the first three $\M^2$ is diagonal with elements $h_1$. The goldstino has the component $\gamma_+\ne0$ along $f$ and $\M^2=h_1$. So the matrix elements between $1^+n^+n^-$ and $f$ vanish, both those of $[h]+2([I]-II)$ and those of $2[h]-\frac12[W]$. For $n=4$ the first is $2\gamma_+\overline{(2z_{14}-z_{24}-z_{34})}$, which gives $2\mu_1^2=P+Q-\frac g2$. For $n=2$ they are
+\[\gamma_+\overline{(2z_{12}-z_{32})}+\bar\gamma_-z_{23}=0,\qquad\gamma_+\overline{(z_{12}-z_{32})}=\bar\gamma_-(z_{13}-z_{23}).\]
+The difference is $\gamma_+\bz_{12}=-\bar\gamma_-z_{13}$. If $z_{12}=0$, then $z_{13}=0$ and $P=Q=0$, and $2\mu_1^2=-\frac g2$ is impossible. Otherwise $\bz_{32}/\bz_{12}+z_{23}/z_{13}=2$, so $P+Q=2|z_{12}|^2=2\mu_1^2-g$. Together $2\mu_1^2=2\mu_1^2-\frac32g$, a contradiction. So $\gamma_\pm=0$, the shifts are invariant under the full torus of rank four, and (ii) applies. \hfill$\qed$
+
+\subsection{The exceptions}\label{exc}
+For a torus of higher rank the $w_m$ are vectors, and (ii$'$) can be applied to a general $\U(1)$ in the torus. If the rank is three, the four vectors satisfy only one linear relation. So for a torus of rank three only three kinds of charges are not covered: some $w_m=0$, $w_m=\pm w_n$, or $\pm w_1\pm w_2\pm w_3\pm w_4=0$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $w_m=0$: open.
+\item $w_m=\pm w_n$: the conclusion of (ii) is false in general. On the moduli space of the vacuum with $\SO(3)\times\SO(3)$ symmetry in \cite[Section 5]{CDIZ} there is an unbroken $\U(1)\times\U(1)$ with charges that are equal in pairs, and neutral vectors with non-zero mass.
+\item A vanishing sum: the conclusion of (ii) is false in general. Section~\ref{family} has examples without tachyons. If $w_1+w_2+w_3+w_4=0$, there are eight more components, $\delta_m^+=A_{m^+}{}^{n^-q^-r^-}$ and $\delta_m^-=A_{m^-}{}^{n^+q^+r^+}$. If this is the only relation, the diagonal elements of the neutral block on $\La^2$ are $|\sigma_m|^2+|\delta_m^+|^2+|\delta_m^-|^2$. So the four neutral vectors are massless exactly if $\delta_m^\pm=0$ for all $m$ (then $\sigma=0$ by Proposition~\ref{neutral}), and then the torus of rank four exists. The method of this paper stops here.
+\item Two or more relations $2w_m=\pm w_n\pm w_q$: open.
+\end{itemize}
+The conditions exclude more than it may seem. A $\U(1)$ that rotates the four planes of $\R^8$ with speeds $v_1,\dots,v_4$ in the $\mathrm{SL}(8)$ frame has $w=\frac12(v_1\pm v_2\pm v_3\pm v_4)$ with an even number of minus signs, and $w_1+w_2+w_3+w_4=2v_1$. So a $\U(1)$ that leaves a plane fixed is always excluded, and nothing follows for gauge groups such as $\SO(5,3)$ and $\SO(7,1)$, whose compact tori have rank three.
 
 \section{The sign for plane vectors}
 Let $H(t)=\Str e^{-t\M^2}$.
@@ -249,6 +317,90 @@ This is done by two programs that share no code. Both divide the set into boxes 
 
 Both programs also prove Lemma~\ref{L2} and the bound for three charges, and both have a control: with the cosines in \eqref{G} multiplied by $1.25$ the inequality is false on a part of the set \eqref{set}, for example at $a=(3.6,2.7,2,0.4)$, $A=2.1994$, $B=0.3142$, where the sum is about $-1.0$, and both programs report a failure at a point of the set. Together with the three-charge case the first program needed \FirstRun, the second \SecondRun. This completes the proof of Theorem~\ref{hpos} and of Theorem~\ref{main}. \hfill$\qed$
 
+\section{A family of vacua without a torus of rank four}\label{family}
+The point $y=0$ of the following family is known: it is the reduction on a circle of a vacuum of five-dimensional maximal supergravity found by Dall'Agata, Inverso and Partipilo \cite{DIP}, the vacuum M4 of their Table~7 with the masses of their Table~18. For $y>0$ we have not found this family in the literature; Section~\ref{known} says what was searched and what was not.
+
+\subsection{The shifts and the masses}
+Let $y\ge0$, $\varrho$ and $\chi$ be real and
+\[C=\cosh\varrho,\quad S=\sinh\varrho,\quad c=\cos\chi,\quad s=\sin\chi,\quad m=\sqrt{3+y^2},\quad c_\pm=c\pm ys,\quad s_\pm=s\pm yc.\]
+With four pairs of indices $n^\pm$ as before, the non-zero components are $A^{n^+n^-}=\mu_n$, $A_{n^+}{}^{n^+k^+k^-}=a_{nk}=-A_{n^-}{}^{n^-k^+k^-}$ with
+%SHIFTS
+\begin{align*}
+\mu_1&=S-Cc-is,&\mu_2&=S+Cc-is,&\mu_3&=im+Sc_-,&\mu_4&=im-Sc_+,\\
+a_{12}&=S-Cc+is,&a_{21}&=S+Cc+is,&a_{34}&=-im+Sc_-,&a_{43}&=-im-Sc_+,\\
+a_{13}&=C-Sc,&a_{14}&=-C+Sc,&a_{23}&=-C-Sc,&a_{24}&=C+Sc,\\
+a_{31}&=is_++Cc_-,&a_{32}&=is_+-Cc_-,&a_{41}&=is_-+Cc_+,&a_{42}&=is_--Cc_+,
+\end{align*}
+%END
+and the four components
+\begin{equation}\label{extra}A_{3^+}{}^{1^+2^+4^-}=2,\quad A_{3^-}{}^{1^-2^-4^+}=-2,\quad A_{4^+}{}^{1^+2^+3^-}=-2,\quad A_{4^-}{}^{1^-2^-3^+}=2,\end{equation}
+together with those that follow from the symmetry of $A^{ij}$ and the antisymmetry of $A_i{}^{jkl}$ in $jkl$. A common real factor, the coupling constant times a power of the dilaton, is free. The shifts are invariant under the torus of rank three with the charges
+\[(g_0,g_1,g_2)=\pm\tfrac12(1,1,0),\ \pm\tfrac12(1,-1,0),\ \pm\tfrac12(1,0,1),\ \pm\tfrac12(1,0,-1)\quad\text{for }1^\pm,2^\pm,3^\pm,4^\pm.\]
+So $w_1+w_2=w_3+w_4$ for every $\U(1)$ in it: this is the case of a vanishing sum in Section~\ref{exc}, and \eqref{extra} are four of the eight components $\delta_m^\pm$, in other names of the indices.
+
+For $y=0$ there is one more parameter $b$. Then $c$ is any real number with $s^2=1-c^2+b^2\ge0$, and one adds the components
+\begin{equation}\label{addb}\begin{gathered}A^{3^+4^-}=A^{3^-4^+}=-b,\qquad A_{3^\pm}{}^{3^\pm3^\mp4^\pm}=A_{4^\pm}{}^{4^\pm4^\mp3^\pm}=-b,\\ A_{n^\pm}{}^{n^\pm3^+4^-}=\pm b,\quad A_{n^\pm}{}^{n^\pm3^-4^+}=\mp b\quad(n=1,2).\end{gathered}\end{equation}
+For $b\ne0$ the charge $g_2$ is broken. Let
+\begin{align*}Q&=4\bigl[Cg_1-S(cg_0-ysg_2)\bigr]^2+4y^2g_2^2,\\Q&=4\bigl[Cg_1-Scg_0\bigr]^2+4b^2g_0^2\quad\text{for }y=0 .\end{align*}
+\begin{table}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}\hline
+field&$\kappa=0$&$\kappa=3$&$\kappa=8$\\\hline
+gravitini (8)&$(\frac12,\frac e2,0)$&$(\frac12,0,\frac e2)$&\\
+vectors (28)&$(0,0,0)$ [3], $(0,1,0)$, $(0,0,1)$,&$(0,\frac12,\frac e2)$ [2], $(1,\frac e2,\frac f2)$&$(0,0,0)$, $(1,0,0)$\\
+&$(1,0,0)$&&\\
+spin $\frac12$ (48)&$(\frac12,\frac e2,0)$, $(\frac12,\frac e2,f)$&$(\frac12,0,\frac e2)$ [3], $(\frac32,0,\frac e2)$,&$(\frac12,\frac e2,0)$ [2], $(\frac32,\frac e2,0)$\\
+&&$(\frac12,e,\frac f2)$&\\
+scalars (45)&$(0,0,0)$ [4], $(0,0,1)$, $(0,1,e)$,&$(0,\frac12,\frac e2)$ [2], $(1,\frac e2,\frac f2)$&$(0,0,0)$ [3], $(0,1,0)$, $(1,e,0)$,\\
+&$(1,0,e)$&&$(1,0,0)$ [2], $(2,0,0)$\\\hline
+\end{tabular}
+\caption{Physical fields of the family with $\M^2=2(\kappa+Q)$ and their charges $(g_0,g_1,g_2)$. Every entry stands for both signs of the charges; $e,f=\pm1$ are independent; $[n]$ is the number of fields for each charge. The $8$ goldstinos and $25$ Goldstone bosons are removed; where a charged vector becomes massless, its Goldstone boson is a physical massless scalar.}\label{tab}
+\end{table}
+\begin{theorem}[(a) and (b) by exact computer algebra]\label{fam} For all values of the parameters the following holds.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] The shifts satisfy the linear and the quadratic constraints, and $V=0$, $dV=0$.
+\item[(b)] The masses are those of Table~\ref{tab}, $\M^2=2(\kappa+Q)$. There is no tachyon, and all gravitini are massive.
+\item[(c)] No torus of rank four in $\SU(8)$ leaves the shifts invariant.
+\item[(d)] The one-loop vacuum energy of the four-dimensional theory is strictly negative.
+\end{enumerate}\end{theorem}
+\begin{proof}[Proof of (a) and (b)] The shifts are polynomials in $m,y,C,S,c,s$ whose coefficients are Gaussian integers. With $m^2=3+y^2$, $C^2=1+S^2$, $c^2=1-s^2$ every polynomial has a normal form of degree at most one in $m$, $C$ and $c$, which is zero only if the polynomial vanishes on the whole family. A program computes the constraints, $V$ and the $70$ components of $dV$ in the formalism of the $56\times56$ matrices, and all coefficients of the normal forms are zero. For the masses it shows that $\M^2$ does not mix states of different charge, and that in every charge sector the product of $\M^2-\lambda$ over the different eigenvalues $\lambda$ in the table and the traces of the powers of $\M^2$ minus the sums of the powers of the eigenvalues vanish as polynomials. For $y=0$ with $b$ the same is done with $s^2=1-c^2+b^2$. A second program uses the formulas of this paper in place of the $56\times56$ matrices: it verifies \eqref{BC}, \eqref{X} and (S) for these shifts, which are consequences of (a), and the spectrum of the two-body operator \eqref{T4} on $\La^1,\dots,\La^4$. The two programs share the shifts, the table and the arithmetic with polynomials.
+
+The squared masses are not negative because $\kappa,Q\ge0$. For the gravitini $\kappa+Q$ is $(C\mp Sc)^2$, with $b^2$ added for $y=0$, or at least $3$. If $|c|\le1$, then $C>|Sc|$; if $|c|>1$, then $b\ne0$. So no gravitino is massless.\end{proof}
+\begin{proof}[Proof of (c)] Suppose that there is such a torus. By part (ii) of Theorem~\ref{main} its four neutral vectors are massless, and the other $24$ vectors form pairs with opposite charges and equal masses. So every non-zero mass belongs to an even number of vectors. But in Table~\ref{tab} the vectors with $\kappa+Q=8$ are one neutral vector and pairs with opposite charges, an odd number.\end{proof}
+\begin{proof}[Proof of (d)] We use the unit $\M^2=\kappa+Q$; a common factor of all masses does not change the sign. Let $\lambda=e^{-t}$ with $t>0$, and for real $\phi_0,\phi_1,\phi_2$ let $W$ be the sum of $(-1)^{2J}\lambda^\kappa e^{i(g_0\phi_0+g_1\phi_1+g_2\phi_2)}$ over the $256$ states, each vector with its Goldstone boson and each gravitino with its goldstino. With $x_i=2\cos(\phi_i/2)$ the table gives
+\begin{equation}\label{W}W=(x_0-x_1)^2\bigl[1+x_2^2-2\lambda^3x_0x_2+\lambda^8(x_0^2-1)\bigr],\end{equation}
+an identity between Laurent polynomials with integer coefficients. The bracket is
+\[(x_2-\lambda^3x_0)^2+(1-\lambda^2)\bigl(1+\lambda^2+\lambda^4+\lambda^6-\lambda^6x_0^2\bigr),\]
+and since $x_0^2\le4$ the last factor is at least $1+\lambda^2+\lambda^4-3\lambda^6>0$. So $W\ge0$, and $W=0$ only if $x_0=x_1$.
+
+Let $\xi,\eta$ be independent Gaussian variables with mean $0$ and variance $1$, and
+\[\phi_0=-\sqrt{8t}\,Sc\,\xi,\qquad\phi_1=\sqrt{8t}\,C\xi,\qquad\phi_2=\sqrt{8t}\,y(Ss\,\xi+\eta);\]
+for $y=0$ take $\phi_0=\sqrt{8t}(-Sc\,\xi+b\eta)$, $\phi_1=\sqrt{8t}\,C\xi$, $\phi_2=0$. Then the expectation of $e^{i(g_0\phi_0+g_1\phi_1+g_2\phi_2)}$ is $e^{-tQ}$, so $H(t)=\Str e^{-t\M^2}=\mathbb E\,W\ge0$. The value $0$ is impossible: $x_0=x_1$ means $\phi_1=\pm\phi_0$ modulo $4\pi$, and this has probability zero, because in $\phi_1\mp\phi_0$ the coefficient of $\xi$ is $C\pm Sc\ne0$ or, if $b\ne0$, the coefficient of $\eta$ is not zero. By part (i) of Theorem~\ref{main} $\Str1=\Str\M^2=\Str\M^4=0$, and Lemma~\ref{int} gives $V_1<0$.\end{proof}
+In the unit $\M^2=\kappa+Q$, $\Str\M^8=3456\,(y^4-2y^2+5)$ at $\varrho=0$. At $y=\varrho=b=0$ the function is $H=2(1-\lambda)^2(3+2\lambda+\lambda^2)(5-8\lambda^3+3\lambda^8)$, and $64\pi^2V_1=-87.75$; at $y=1$, $\varrho=0$ it is $-60.0$ (floating point).
+
+\subsection{Gauge algebra, unbroken group and moduli}\label{gauge}
+The content of this subsection is not used in the proof. The parameter $y$ is a ratio of coupling constants and labels the gauging. In the $\mathrm{SL}(8)$ frame the family at $\varrho=0$ has the following form. Let $y=(3-u^2)/(2u)$ with $0<u\le\sqrt3$ and
+\begin{gather*}D=(u+1)(u+3),\quad E=(u-1)(3-u),\quad P=(3-u)(u+1),\quad R=(u-1)(u+3),\\
+a_1=\mathrm{diag}(D,D,D,-E),\quad b_1=\mathrm{diag}(E,E,E,-D),\\ a_2=R\,\eta,\quad b_2=P\,\eta,\quad\eta=\mathrm{diag}(1,1,-1,-1),\qquad DE=PR.\end{gather*}
+Take the embedding tensor with the electric part $a_1\oplus a_2$ and the magnetic part $b_1\oplus b_2$ on $\R^4\oplus\R^4$, and keep only its component of weight $+1$ under the $\SO(1,1)$ in $E_{7(7)}$ that commutes with $\mathrm{SL}(4)\times\mathrm{SL}(4)$. The quadratic constraint is $a_1b_1=a_2b_2=DE\cdot1$. A further program, which was written independently and shares no code with the others, proves in this form, for all $y$ at $\varrho=0$, the constraints, $V=0$, $dV=0$ and the masses of the scalars and vectors. That the two forms describe the same theories was checked in floating point: a transformation in $E_{7(7)}$ takes one into the other up to $10^{-14}$ (this program is not in the repository).
+
+The gauge algebra depends only on $y$:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lll@{}}\hline
+$y=0$&$[\mathfrak{so}(3,1)\oplus\mathfrak{sl}(2,\R)]\ltimes\R^{16}$&dimension $25$\\
+$0<y<1$&$[\mathfrak{so}(3,1)\oplus\mathfrak{so}(2,2)]\ltimes\R^{16}$&dimension $28$\\
+$y=1$&$[\mathfrak{iso}(3)\oplus\mathfrak{so}(2,2)]\ltimes\R^{16}$&dimension $28$\\
+$y>1$&$[\mathfrak{so}(4)\oplus\mathfrak{so}(2,2)]\ltimes\R^{16}$&dimension $28$\\\hline
+\end{tabular}\end{center}
+This is read off from the signatures of $a_1$ and $a_2$: $E$ is positive, zero or negative for $y<1$, $y=1$, $y>1$; at $y=0$ we have $P=R$, and one of the two factors $\mathfrak{sl}(2,\R)$ of $\mathfrak{so}(2,2)$ decouples. The dimensions and the signature of the trace form were confirmed in floating point at one value of $y$ in each range. The theories are contractions of the gaugings of $\SO(5,3)$ for $y<1$ and of $\SO(6,2)$ for $y>1$ with electric and magnetic couplings \cite{DIT,DIM}. We do not know a flat vacuum of an $\SO(5,3)$ theory itself.
+
+By Table~\ref{tab} the unbroken gauge group for $y>0$ is $\U(1)^3$, and $\SU(2)\times\U(1)^2$ exactly where $Sc=0$. At a general point there are only three massless vectors, while masses given by charges as in \cite[Section 4]{DZ} would need at least four. For $y=0$ the group is $\U(1)^2$, and $\SU(2)\times\U(1)$ where $Sc=b=0$; three vectors gauge nothing. They form a triplet of a global $\SO(2,1)$, and for $y>0$ they gauge it with coupling $y$.
+
+\emph{Moduli.} The gauging lies in $\mathrm{SL}(2)\times\SO(6,6)\subset E_{7(7)}$, and all its factors have the same $\mathrm{SL}(2)$ angle. So the axion of $\mathrm{SL}(2)/\SO(2)$ does not change the masses, and the dilaton multiplies them by a common factor. $\varrho$ and $\chi$ are polar coordinates of a hyperbolic plane $\SO(2,1)/\SO(2)$. For $y>0$ these four moduli are all: by Table~\ref{tab} there are four neutral massless scalars, and two more only where $Sc=0$; there the unbroken $\SU(2)$ rotates them into the modulus that changes $Sc$. Thus for $y>0$ Theorem~\ref{fam} gives the sign on the whole connected moduli space. For $y=0$ the space is larger, with $8$ massless scalars at a general point. Five of them belong to $\varrho$, $c$, $b$, the axion and the dilaton. The three others are directions of the global $\SO(2,1)$, which is not gauged at $y=0$ and does not change the masses. That the five parameters reach all points up to gauge transformations and this global symmetry is a sketch that we have not written out as a proof.
+
+\subsection{What is known about these vacua}\label{known}
+\emph{The point $y=0$.} We compared the masses, the gauge algebra and the residual group with the vacuum M4 of \cite{DIP}, whose gauge group is $[\SO(3,1)\times\SO(2,1)]\ltimes\R^8$ with residual group $\U(2)$. The reduction on a circle has the masses of Table~\ref{tab} at $\varrho=b=0$, all multiplicities included, and the embedding tensor at $y=0$ is that of a five-dimensional theory (floating point; this program is not in the repository). We did not compare the fermion shifts component by component. We found no paper that writes down the reduction to four dimensions. At $y=0$ there is a tower of Kaluza--Klein states on the circle, and $V_1$ does not contain it.
+
+\emph{The points $y>0$.} For $y>1$ the gauge algebra is that of known theories \cite{DI,CDIZ,MS}, but the ratios of the couplings are different, and the known flat vacua have a torus of rank four. The vacuum of \cite[Section 5]{CDIZ} belongs to the algebra $[\mathfrak{so}(3,1)\oplus\mathfrak{so}(3,1)]\ltimes\R^{16}$. Theories with $N=4$ supersymmetry and the gauge group $\SO(3,1)\times\SO(2,2)$ are known \cite{Inv,RWPT}. We searched the papers quoted in this section, the uplifts in \cite{MS,DIS}, the work on $N=4$ theories in \cite{RWPT,RWP}, the titles of the papers that cite \cite{DI,DZ,CDIZ,MS,DIP}, and recent preprints and repositories (INSPIRE, arXiv, DataCite, Zenodo, GitHub, last on 24 December 2026). We could not open the thesis of R.~Costantini on vacua of maximal supergravity in four dimensions (Padova, 2024) \cite{Cos}; its public abstract describes methods and names no vacuum. We have not read other theses on the subject. So the family with $y>0$ may be contained in work that we do not know.
+
 \section{Complements}
 \subsection{The supertrace of $\M^8$}
 From \eqref{prod}, $H(t)=16t^4\,\mathbb E[X_1^2X_2^2X_3^2X_4^2]+O(t^5)$ for Gaussian variables with covariances $q_i\cdot q_j$, and as an identity of polynomials this holds for every Gram matrix. So $\Str\M^8=384\,\mathbb E[X_1^2X_2^2X_3^2X_4^2]$, the sum over the $105$ pairings.
@@ -259,7 +411,7 @@ also if there are tachyons.\end{proposition}
 \begin{remark} Formula (4.7) of \cite{DZ} for $\Str\M^8$ is right if a single $\U(1)$ contributes. For several $\U(1)$ factors there are mixed terms, which are contained in the formula above. The conclusions of that paper do not change.\end{remark}
 
 \subsection{A vacuum with $\SO(3)\times\SO(3)$ symmetry}\label{so3}
-The vacuum of the $[\SO(3,1)\times\SO(1,3)]\ltimes T^{16}$ gauging in \cite[Table 5]{CDIZ} has only a torus of rank two. With $y=e^{-t/6}$ and the masses of that table,
+The vacuum of the $[\SO(3,1)\times\SO(1,3)]\ltimes T^{16}$ gauging in \cite[Table 5]{CDIZ} has only a torus of rank two, and its charges are equal in pairs. With $y=e^{-t/6}$ and the masses of that table,
 \begin{align*}H&=25-80y^3+64y^6+30y^8-48y^{11}+9y^{16}=(1-y)^4P(y),\\
 P&=25+100y+250y^2+420y^3+555y^4+600y^5+564y^6\\&\qquad+456y^7+315y^8+180y^9+90y^{10}+36y^{11}+9y^{12}.\end{align*}
 All coefficients of $P$ are positive, so $V_1<0$ at this vacuum.
@@ -268,10 +420,12 @@ All coefficients of $P$ are positive, so $V_1<0$ at this vacuum.
 Take four charges with $q_1^2=8$, $q_2^2=7$, $q_3^2=q_4^2=1$ and $2q_1\!\cdot q_2=6$, $2q_1\!\cdot q_3=5$, $2q_1\!\cdot q_4=-5$, $2q_2\!\cdot q_3=5$, $2q_2\!\cdot q_4=4$, $q_3\!\cdot q_4=0$, in an indefinite scalar product. All $256$ squared masses are integers $\ge0$, $\Str\M^2=\Str\M^4=\Str\M^6=0$, $\Str\M^8=76512>0$, and nevertheless $64\pi^2V_1=+16.86\ldots>0$; the sign follows from a comparison of two integers. We do not know a gauging with this spectrum. By (ii) there is none with a torus as in Theorem~\ref{main}, since here the triples of charges are not Euclidean. So the general proof that is asked for in \cite{DZ} has to use the constraints of the gauging. In our proof they enter through \eqref{X}: it removes the three-body terms and makes the triples of charges Euclidean.
 
 \section{Programs}\label{prog}
-The programs are in the folder \texttt{programs} of the repository \url{https://github.com/arhancanli/quantavane-n8-vacuum-energy}.
+The programs are in the folder \texttt{programs} of the repository\\ \url{https://github.com/arhancanli/quantavane-n8-vacuum-energy}.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \texttt{first.cpp}, \texttt{second.cpp}: the interval computations for Theorem~\ref{hpos} and Lemma~\ref{L2}. The proof depends on them. \texttt{run\_job.py} and \texttt{combine.py} run all parts and print one last line that is the logical AND of all parts of both programs, for the source files with the printed hash. \texttt{check\_points.py} compares bounds of both programs, for every form, with values of \eqref{h} computed with $50$ digits; the proof does not depend on it.
 \item \texttt{identities\_forms.py}, \texttt{identities\_matrices.py}: the tensor identities of Theorem~\ref{two} at random tensors, in integers and modulo a prime. The proof does not depend on them.
+\item \texttt{neutral\_check.py}, \texttt{cases\_check.py}: the component formulas in the proof of Proposition~\ref{neutral} and the parametrizations of its two graphs, in integers. For Section~\ref{one}, \texttt{r4\_check.py} checks the changes for one relation $2w_1=w_2+w_3$, and \texttt{charges\_check.py} checks the list of invariant components, in integers. The proofs do not depend on them.
+\item \texttt{exact1.py}, \texttt{exact2.py}: parts (a) and (b) of Theorem~\ref{fam} with the $56\times56$ matrices. \texttt{exact3.py}: \eqref{BC}, \eqref{X}, (S) and the masses once more, with the formulas of this paper. The three share the libraries \texttt{e7lib.py} and \texttt{polyfam.py}. The proof depends on them; for (b) one of the last two is enough. \texttt{oneloop.py}: the identity \eqref{W}, the supertraces, the comparison with \cite{DIP}, and the values of $V_1$. \texttt{second\_sl8.py}: the independent program in the $\mathrm{SL}(8)$ frame.
 \item \texttt{vacuum\_so62.py}: at a vacuum of the $\SO(6,2)$ gauging the constraints hold and the $256$ eigenvalues of \eqref{T4} are the known masses, in integers. \texttt{torus\_formulas.py}: the formulas of Section~\ref{torus} for random data. \texttt{examples.py}: the numbers of the section on complements.
 \end{itemize}
 
@@ -283,11 +437,22 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{BPS1} A.~Bedroya, N.~Patino, P.~J.~Steinhardt, Unitarity/thermodynamic bounds on Scherk--Schwarz potentials I, arXiv:2612.35612.
 \bibitem{BPS2} A.~Bedroya, N.~Patino, P.~J.~Steinhardt, Unitarity/thermodynamic bounds on Scherk--Schwarz potentials II, arXiv:2612.35638.
 \bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, JHEP 09 (2013) 040, arXiv:1307.4389.
+\bibitem{Cos} R.~Costantini, Machine learning supergravity vacua, thesis, University of Padova, 2024 (not accessible to us).
 \bibitem{CSS} E.~Cremmer, J.~Scherk, J.~H.~Schwarz, Spontaneously broken $N=8$ supergravity, Phys.\ Lett.\ B 84 (1979) 83--86.
+\bibitem{DIP} G.~Dall'Agata, G.~Inverso, D.~Partipilo, Old and new vacua of 5D maximal supergravity, JHEP 04 (2021) 039, arXiv:2101.04149.
 \bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70--95, arXiv:1112.3345.
+\bibitem{DIM} G.~Dall'Agata, G.~Inverso, A.~Marrani, Symplectic deformations of gauged maximal supergravity, JHEP 07 (2014) 133, arXiv:1405.2437.
+\bibitem{DIS} G.~Dall'Agata, G.~Inverso, P.~Spezzati, Uplifts of maximal supergravities and transitions to non-geometric vacua, JHEP 08 (2019) 014, arXiv:1903.11619.
+\bibitem{DIT} G.~Dall'Agata, G.~Inverso, M.~Trigiante, Evidence for a family of $\SO(8)$ gauged supergravity theories, Phys.\ Rev.\ Lett.\ 109 (2012) 201301, arXiv:1209.0760.
 \bibitem{DZ} G.~Dall'Agata, F.~Zwirner, Quantum corrections to broken $N=8$ supergravity, JHEP 09 (2012) 078, arXiv:1205.4711.
+\bibitem{DZ2} G.~Dall'Agata, F.~Zwirner, Supersymmetry-breaking compactifications on Riemann-flat manifolds, arXiv:2507.02339.
 \bibitem{dWST} B.~de Wit, H.~Samtleben, M.~Trigiante, The maximal $D=4$ supergravities, JHEP 06 (2007) 049, arXiv:0705.2101.
+\bibitem{RWPT} M.~de~Roo, D.~B.~Westra, S.~Panda, M.~Trigiante, Potential and mass-matrix in gauged $N=4$ supergravity, JHEP 11 (2003) 022, arXiv:hep-th/0310187.
+\bibitem{RWP} M.~de~Roo, D.~B.~Westra, S.~Panda, Gauging CSO groups in $N=4$ supergravity, JHEP 09 (2006) 011, arXiv:hep-th/0606282.
+\bibitem{Inv} G.~Inverso, Electric-magnetic deformations of $D=4$ gauged supergravities, JHEP 03 (2016) 138, arXiv:1512.04500.
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, arXiv:1611.02831.
 \bibitem{LST} A.~Le~Diffon, H.~Samtleben, M.~Trigiante, $N=8$ supergravity with local scaling symmetry, JHEP 04 (2011) 079, arXiv:1103.2785.
+\bibitem{MS} E.~Malek, H.~Samtleben, Ten-dimensional origin of Minkowski vacua in $N=8$ supergravity, Phys.\ Lett.\ B 776 (2018) 64--71, arXiv:1710.02163.
+\bibitem{Zw} F.~Zwirner, Supergravity breaking on Bieberbach manifolds, PoS CORFU2025 (2026) 286.
 \end{thebibliography}
 \end{document}
