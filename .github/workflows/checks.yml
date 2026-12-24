@@ -39,6 +39,8 @@ jobs:
         run: |
           ./run_and_check.sh python3 r4_check.py
           ./run_and_check.sh python3 charges_check.py
+      - name: Tori of rank three, types of charges, equations, the family with charges in space
+        run: ./run_and_check.sh python3 rank_three.py
       - name: Family of vacua, constraints and dV = 0 for all parameters
         run: ./run_and_check.sh python3 exact1.py
       - name: Family of vacua, masses in the 56-dimensional formalism
