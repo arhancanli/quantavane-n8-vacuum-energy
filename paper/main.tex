@@ -13,7 +13,7 @@
 \newcommand{\SecondRun}{$20\,577\,758$}
 \title{The sign of the one-loop vacuum energy\\in gauged maximal supergravity,\\and a family of flat vacua}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 3.1.1, 24 December 2026}
+\date{Preprint, version 3.1.2, 24 December 2026}
 \begin{document}
 \maketitle
 
@@ -56,14 +56,16 @@ For M-theory on flat manifolds Aparici, Basile, Valeixo Bento and Montero \cite{
 
 Bedroya, Patino and Steinhardt \cite{BPS1,BPS2} showed in December 2026 that, under stated conditions, the potential of a Scherk--Schwarz compactification on a circle is the circumference times the thermal free-energy density of the higher-dimensional theory. They derive bounds on its slope and curvature in the direction of the radius and show that its critical points are perturbatively unstable. For circles with a further twist they give inequalities between the potentials of different twists, but no bound for a single one. The sign at the vacua considered here does not follow from these results. Apart from the papers named in this section we found no earlier proof of the sign.
 
-\subsection{What is not proved}
+\subsection{What is not proved}\label{notproved}
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item The sign at vacua where the largest torus in $\SU(8)$ that leaves the shifts invariant has rank two, one or zero. For rank two there are $17$ types of charges (Lemma~\ref{list}); we do not know in general which of them occur. Examples with a proof of the sign are the vacuum with symmetry $\SO(3)\times\SO(3)$ in Section~\ref{so3} and the family of Section~\ref{family} at $y=0$ with $b\ne0$. We have not listed the types for rank one, and there may be vacua without any such torus.
+\item The sign at vacua where the largest torus in $\SU(8)$ that leaves the shifts invariant has rank two, one or zero. For rank two there are $17$ types of charges (Lemma~\ref{list}); we do not know in general which of them occur. Examples with a proof of the sign are the vacuum with symmetry $\SO(3)\times\SO(3)$ in Section~\ref{so3} and the family of Section~\ref{family} at $y=0$ with $b\ne0$. Further examples of rank two, with a computer-assisted proof, are the vacua of \cite[Theorems~3(d) and~4]{FV}, on a line of moduli beyond an interval with tachyons. We have not listed the types for rank one, and there may be vacua without any such torus.
 \item A proof by hand of the inequality for the second type of Gram matrix.
 \item Anything about gaugings without an action, about higher loops, or about massive string or Kaluza--Klein states. The energies in this paper are those of the four-dimensional theory.
 \end{itemize}
 
 \subsection{Changes from earlier versions}
+\emph{Version 3.1.2 (24 December 2026).} Two references to the later paper \cite{FV} are added, in Section~\ref{notproved} and after the example of a spectrum with positive energy. No theorem and no number has changed.
+
 \emph{Versions 3.1 and 3.1.1 (24 December 2026).} The vacuum with $\SO(3)\times\SO(3)$ symmetry is credited to Dall'Agata and Inverso \cite{DI2}, who found it; version 3.0 named only \cite{CDIZ}. No theorem and no number has changed.
 
 \emph{Version 3.0 (24 December 2026).} Sections~\ref{rk3} to~\ref{r3} with Theorem~\ref{rank3} are added: all vacua with broken supersymmetry whose largest invariant torus has rank three, and the sign for them. In version 2.1 the cases $w_m=0$, $w_m=\pm w_n$ and a vanishing sum were open. The family of Section~\ref{family} is now considered for all real $y$ (remark in Section~\ref{two2}). The work of Trott \cite{Tr} is cited. The theorems 1 to 11, their proofs and the old programs are unchanged.
@@ -433,6 +435,8 @@ All coefficients of $P$ are positive, so $V_1<0$ at this vacuum.
 \subsection{Supertraces and absence of tachyons are not enough}
 Take four charges with $q_1^2=8$, $q_2^2=7$, $q_3^2=q_4^2=1$ and $2q_1\!\cdot q_2=6$, $2q_1\!\cdot q_3=5$, $2q_1\!\cdot q_4=-5$, $2q_2\!\cdot q_3=5$, $2q_2\!\cdot q_4=4$, $q_3\!\cdot q_4=0$, in an indefinite scalar product. All $256$ squared masses are integers $\ge0$, $\Str\M^2=\Str\M^4=\Str\M^6=0$, $\Str\M^8=76512>0$, and nevertheless $64\pi^2V_1=+16.86\ldots>0$; the sign follows from a comparison of two integers. We do not know a gauging with this spectrum. By Theorems~\ref{main} and~\ref{rank3} there is none with a torus of rank three or four that leaves the shifts invariant. So the general proof that is asked for in \cite{DZ} has to use the constraints of the gauging. In our proof they enter through \eqref{X}: it removes the three-body terms and makes the triples of charges Euclidean.
 
+For tori of rank two there are vacua without tachyon at which $\Str e^{-t\M^2}$ is negative for some $t$ \cite[Theorem~4]{FV} (computer-assisted). So the positivity of this function, from which we get the sign of $V_1$ in this paper, does not extend to all vacua. The sign itself is the same there: $V_1<0$ by the same theorem.
+
 \section{Tori of rank three}\label{rk3}
 \subsection{The statement}
 Two vacua of five-dimensional maximal supergravity play the main part here: M4 and M5 in Table~7 of Dall'Agata, Inverso and Partipilo \cite{DIP}. The family of Section~\ref{family} contains M4 on a circle. The family in part (c) of the next theorem is, by a numerical comparison, M5 on a circle with a Scherk--Schwarz twist (Section~\ref{origin}); this step is the one of Cremmer, Scherk and Schwarz \cite{CSS}, with a gauged theory in place of the ungauged one. For flat vacua with $N=4$ unbroken supersymmetry Trott \cite[Section 8.4]{Tr} gave a complete description of the perturbative structure in August 2026, from the consistency of scattering amplitudes; the limit $q_3=0$ of part (c) has $N=4$ supersymmetry and falls under this result. What we add is that there are no other vacua at which all supersymmetry is broken and the largest invariant torus has rank three, and the sign of the one-loop energy.
@@ -612,14 +616,14 @@ Put $\kappa^2=D_3D_4/d$ with $|\kappa|=1$, $\rho=D_4/D_3$, $\omega=\overline{\et
 By \eqref{opp} and the last subsection $x_{12}=x_{34}=0$ and the other $x_{mn}$ are $\frac d2$. So (T3) gives $|a|=|\zeta_1|=\mu_1$, $|b|=|\zeta_2|=\mu_2$, $|z_{34}|=\mu_3$, $|z_{43}|=\mu_4$, $|f|^2=\mu_3^2-\frac d2$, $|g|^2=\mu_4^2-\frac d2$. The rows $m=1,2$ of (T2) give $z_{13}=-\rho z_{14}$, $z_{23}=-\rho z_{24}$, and the rows $m=3,4$ of (T1) give $z_{34}=-\mu_3\omega$, $z_{43}=-\mu_4\omega$, $z_{32}=\kappa\bar f$, $z_{42}=\kappa\bar g$. We also use: (T2) for $m=3$ and (T8) for $l,r,m,n=3,4,1,2$, which give \eqref{b1}; (T8) for $l,r,m,n=3,1,4,2$, which gives \eqref{b2}; (T7) for $m,n=3,1$, which gives \eqref{b3}; (T5) and (T6) for the pairs $13$ and $14$, which give \eqref{b4} and \eqref{b5}.
 \begin{align}
 &\zeta_1+\zeta_2=\mu_3-\bar\rho\mu_4=:E,\qquad\omega E=\mu_4-\bar\rho\mu_3,\label{b1}\\
-&a-b=\kappa\mu_2-\bar\kappa\mu_1,\label{b2}\\
+&a-b=\kappa\mu_2-\bar\kappa\mu_1,\label{b2r}\\
 &a+b+f+g=0,\label{b3}\\
 &\Rl(\bar af)+\mu_3\Rl\zeta_1=-\tfrac d4,\qquad\Rl(\bar ag)-\mu_4\Rl(\rho\zeta_1)=-\tfrac d4,\label{b4}\\
 &\mu_3\Rl(\rho\omega\zeta_1)+\mu_1\Rl(\kappa f)=\tfrac d4,\quad-\mu_4\Rl(\omega\zeta_1)+\mu_1\Rl(\kappa g)=\tfrac d4.\label{b5}
 \end{align}
 By \eqref{b3} and \eqref{b1} the sum of the two equations \eqref{b4} is $\Rl(\zeta_1\bar E)-\Rl(\bar a(a+b))=-\frac d2$. Since $\omega(\mu_4-\rho\mu_3)=\bar E$, the sum of the two equations \eqref{b5} is $-\Rl(\zeta_1\bar E)-\mu_1\Rl(\kappa(a+b))=\frac d2$. Together
 \[\Rl\bigl(\bar t\,(a+b)\bigr)=0,\qquad t:=a+\bar\kappa\mu_1=b+\kappa\mu_2,\]
-where the two forms of $t$ agree by \eqref{b2}. But $|a|=|a-t|$ and $|b|=|b-t|$ give $2\Rl(\bar ta)=2\Rl(\bar tb)=|t|^2$. So $|t|^2=0$ and
+where the two forms of $t$ agree by \eqref{b2r}. But $|a|=|a-t|$ and $|b|=|b-t|$ give $2\Rl(\bar ta)=2\Rl(\bar tb)=|t|^2$. So $|t|^2=0$ and
 \[a=-\bar\kappa\mu_1,\qquad b=-\kappa\mu_2 .\]
 Now (T1) for $mn=12$ and $21$ gives $\omega\rho\zeta_1^2=-\mu_1^2$, $\omega\rho\zeta_2^2=-\mu_2^2$, so $\zeta_1=\mu_1\tau$ and $\zeta_2=\pm\mu_2\tau$ with $|\tau|=1$. The sum of \eqref{b4} is also $\Rl(\bar ab)-\Rl(\zeta_1\bar\zeta_2)=\frac d2$, that is $\mu_1\mu_2(\cos2\varphi\mp1)=\frac d2$ with $\kappa=e^{i\varphi}$. So the lower sign holds. We choose the unit $d=4$ and the sign of $\kappa$ such that $\cos\varphi>0$. Then
 \[\zeta_1=\mu_1\tau,\quad\zeta_2=-\mu_2\tau,\quad\omega\rho=-\bar\tau^2,\quad\mu_1\mu_2\cos^2\varphi=1 .\]
@@ -771,6 +775,7 @@ AI tools were used for assistance in all parts of this work: finding and writing
 \bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, JHEP 09 (2013) 040, arXiv:1307.4389.
 \bibitem{Cos} R.~Costantini, Machine learning supergravity vacua, thesis, University of Padova, 2024 (not accessible to us).
 \bibitem{CSS} E.~Cremmer, J.~Scherk, J.~H.~Schwarz, Spontaneously broken $N=8$ supergravity, Phys.\ Lett.\ B 84 (1979) 83--86.
+\bibitem{FV} A.~Canli, Flat vacua of maximal supergravity with two $\SO(3,1)$ factors: moduli, tachyons and the one-loop vacuum energy, preprint, version 1.0, 24 December 2026, \url{https://github.com/arhancanli/quantavane-n8-flat-vacua}.
 \bibitem{DIP} G.~Dall'Agata, G.~Inverso, D.~Partipilo, Old and new vacua of 5D maximal supergravity, JHEP 04 (2021) 039, arXiv:2101.04149.
 \bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70--95, arXiv:1112.3345.
 \bibitem{DI2} G.~Dall'Agata, G.~Inverso, de Sitter vacua in $N=8$ supergravity and slow-roll conditions, Phys.\ Lett.\ B 718 (2013) 1132--1136, arXiv:1211.3414.
